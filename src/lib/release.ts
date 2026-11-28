@@ -81,6 +81,10 @@ export type Release = {
     macIntel?: Download;
     android?: Download;
   };
+  /** Noctorium Electron, Tauri and GTK: the whole player in a window, on the Kotlin engine. Missing before 0.44.0. */
+  electron: { windows?: Download; linux?: Download; macArm?: Download; macIntel?: Download };
+  tauri: { windows?: Download; linux?: Download; macArm?: Download; macIntel?: Download };
+  gtk: { linux?: Download };
   /** Noctorium Rust: the same player as one native program. */
   rust: {
     windows?: Download;
@@ -214,6 +218,12 @@ export async function latestRelease(): Promise<Release | null> {
     // Noctorium Stats brings a second .apk that is not an installer, so the player's needs telling apart.
     const stats = (n: string) => n.startsWith('noctorium-stats-');
     const account = (n: string) => n.startsWith('noctorium-account-');
+    const shell = (name: string) => ({
+      windows: pick(assets, (n) => n.startsWith(`noctorium-${name}-`) && n.endsWith('windows-x64-setup.exe')),
+      linux: pick(assets, (n) => n.startsWith(`noctorium-${name}-`) && /linux-x64\.(AppImage|deb)$/.test(n)),
+      macArm: pick(assets, (n) => n.startsWith(`noctorium-${name}-`) && n.endsWith('macos-arm64.dmg')),
+      macIntel: pick(assets, (n) => n.startsWith(`noctorium-${name}-`) && n.endsWith('macos-x64.dmg')),
+    });
     // And Noctorium Song Find a third.
     const songFind = (n: string) => n.startsWith('noctorium-song-find-');
     const rust = (n: string) => n.startsWith('noctorium-rust-');
@@ -265,6 +275,9 @@ export async function latestRelease(): Promise<Release | null> {
         macIntel: pick(assets, (n) => account(n) && n.endsWith('macos-x64.zip')),
         android: pick(assets, (n) => account(n) && n.endsWith('.apk')),
       },
+      electron: shell('electron'),
+      tauri: shell('tauri'),
+      gtk: { linux: pick(assets, (n) => n.startsWith('noctorium-gtk-') && n.endsWith('linux-x64.tar.gz')) },
       rust: {
         windows: pick(assets, (n) => rust(n) && n.endsWith('windows-x64.zip')),
         linux: pick(assets, (n) => rust(n) && n.endsWith('linux-x64.tar.gz')),

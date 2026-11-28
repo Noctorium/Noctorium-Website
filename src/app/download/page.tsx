@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AudioLines, ChartColumn, ChevronDown, Feather, ShieldCheck, SquareTerminal, UserRound, Zap } from 'lucide-react';
+import { AppWindow, Atom, AudioLines, ChartColumn, ChevronDown, Feather, Monitor, ShieldCheck, SquareTerminal, UserRound, Zap } from 'lucide-react';
 import { CopyCommand } from '@/components/copy-command';
 import { DownloadPicker, type Platform } from '@/components/download-picker';
 import { ObtainiumButtons } from '@/components/obtainium';
@@ -131,6 +131,12 @@ export default async function DownloadPage() {
         <div className="grid items-start gap-3 sm:grid-cols-2">
           <AppTile id="cli" icon={<SquareTerminal className="size-5" />} title="Noctorium CLI" body="The whole player in a terminal, and noctorium web for every browser in the house."
             files={[['Windows', r?.cli.windows], ['Linux', r?.cli.linux], ['macOS, Apple silicon', r?.cli.macArm], ['macOS, Intel', r?.cli.macIntel]]} />
+          <AppTile id="electron" icon={<Atom className="size-5" />} title="Noctorium Electron" body="The whole player in its own window, on Noctorium's Kotlin engine."
+            files={[['Windows', r?.electron.windows], ['Linux', r?.electron.linux], ['macOS, Apple silicon', r?.electron.macArm], ['macOS, Intel', r?.electron.macIntel]]} />
+          <AppTile id="tauri" icon={<AppWindow className="size-5" />} title="Noctorium Tauri" body="The same, in a smaller native window."
+            files={[['Windows', r?.tauri.windows], ['Linux (.deb)', r?.tauri.linux], ['macOS, Apple silicon', r?.tauri.macArm], ['macOS, Intel', r?.tauri.macIntel]]} />
+          <AppTile id="gtk" icon={<Monitor className="size-5" />} title="Noctorium GTK" body="The same, in a GTK 4 window for Linux, with mpv and yt-dlp inside."
+            files={[['Linux', r?.gtk.linux]]} />
           <AppTile id="rust" icon={<Zap className="size-5" />} title="Noctorium Rust" body="The same player as one small native program."
             files={[['Windows', r?.rust.windows], ['Linux', r?.rust.linux], ['macOS, Apple silicon', r?.rust.macArm], ['macOS, Intel', r?.rust.macIntel]]} />
           {r?.lite && (

@@ -24,6 +24,7 @@ export const OBTAINIUM_APPS = [
   { name: 'Noctorium Lite', id: 'app.noctorium.lite', filter: '^Noctorium-Lite-[0-9].*[.]apk$' },
   { name: 'Noctorium Stats', id: 'app.noctorium.stats', filter: '^Noctorium-Stats-[0-9].*[.]apk$' },
   { name: 'Noctorium Song Find', id: 'app.noctorium.songfind', filter: '^Noctorium-Song-Find-[0-9].*[.]apk$' },
+  { name: 'Noctorium Account', id: 'app.noctorium.account', filter: '^Noctorium-Account-[0-9].*[.]apk$' },
   { name: 'Noctorium Installer', id: 'app.noctorium.installer', filter: '^Noctorium-Installer-android[.]apk$' },
 ] as const;
 
@@ -54,7 +55,8 @@ export function ObtainiumButtons({ hasLite }: { hasLite: boolean }) {
             {i < apps.length - 1 ? (i === apps.length - 2 ? ' or ' : ', ') : '.'}
           </span>
         ))}{' '}
-        Every APK is signed with Noctorium&apos;s key, and the filter picks the right one.
+        Every APK is signed with Noctorium&apos;s key, and the filter picks the right one. Player mode is part of
+        Noctorium itself, so the Noctorium entry keeps it up to date too.
       </p>
     </>
   );

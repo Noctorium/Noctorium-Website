@@ -103,6 +103,8 @@ export default async function Home() {
 
       <AccountApp />
 
+      <Shells />
+
       <SongFind />
 
       <WhatsNew releases={notes} />
@@ -432,6 +434,33 @@ function AccountApp() {
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
             <GetIt href="/download#account" label="Get Noctorium Account" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Noctorium Electron, Tauri and GTK: the whole player in a window of your choice, on the Kotlin engine. */
+function Shells() {
+  return (
+    <section className="pb-16">
+      <div className="flex flex-col gap-5 rounded-xl border border-border/70 bg-card/50 p-6 text-muted-foreground backdrop-blur transition hover:border-primary/40 hover:bg-card/80 sm:flex-row sm:p-8">
+        <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-accent">
+          <AppWindow className="size-5" />
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">Electron, Tauri or GTK: your pick of window</h2>
+          <p className="mt-2 max-w-2xl text-pretty leading-relaxed">
+            Noctorium Electron, Noctorium Tauri and Noctorium GTK are the whole player, nothing cut down, running on
+            the same Kotlin engine as the desktop and the phone: every service, your library, lyrics, the equaliser,
+            downloads, Connect, your account and Stats. Electron and Tauri are for Windows, macOS and Linux; GTK is a
+            GTK 4 window for Linux that brings its own mpv and yt-dlp.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
+            <GetIt href="/download#electron" label="Get Noctorium Electron" />
+            <GetIt href="/download#tauri" label="Get Noctorium Tauri" />
+            <GetIt href="/download#gtk" label="Get Noctorium GTK" />
           </div>
         </div>
       </div>
