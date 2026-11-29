@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppWindow, Atom, AudioLines, ChartColumn, ChevronDown, Feather, Monitor, ShieldCheck, SquareTerminal, UserRound, Zap } from 'lucide-react';
+import { AppWindow, Atom, AudioLines, ChartColumn, ChevronDown, Feather, LayoutGrid, Monitor, ShieldCheck, SquareTerminal, UserRound, Zap } from 'lucide-react';
 import { CopyCommand } from '@/components/copy-command';
 import { DownloadPicker, type Platform } from '@/components/download-picker';
 import { ObtainiumButtons } from '@/components/obtainium';
@@ -137,6 +137,8 @@ export default async function DownloadPage() {
             files={[['Windows', r?.tauri.windows], ['Linux (.deb)', r?.tauri.linux], ['macOS, Apple silicon', r?.tauri.macArm], ['macOS, Intel', r?.tauri.macIntel]]} />
           <AppTile id="gtk" icon={<Monitor className="size-5" />} title="Noctorium GTK" body="The same, in a GTK 4 window for Linux, with mpv and yt-dlp inside."
             files={[['Linux', r?.gtk.linux]]} />
+          <AppTile id="winui" icon={<LayoutGrid className="size-5" />} title="Noctorium WinUI" body="The same, in a native WinUI 3 window for Windows, with a tray icon, media keys and Start with Windows."
+            files={[['Windows', r?.winui.windows]]} />
           <AppTile id="rust" icon={<Zap className="size-5" />} title="Noctorium Rust" body="The same player as one small native program."
             files={[['Windows', r?.rust.windows], ['Linux', r?.rust.linux], ['macOS, Apple silicon', r?.rust.macArm], ['macOS, Intel', r?.rust.macIntel]]} />
           {r?.lite && (

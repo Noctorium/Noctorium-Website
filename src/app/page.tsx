@@ -441,7 +441,7 @@ function AccountApp() {
   );
 }
 
-/** Noctorium Electron, Tauri and GTK: the whole player in a window of your choice, on the Kotlin engine. */
+/** Noctorium Electron, Tauri, GTK and WinUI: the whole player in a window of your choice, on the Kotlin engine. */
 function Shells() {
   return (
     <section className="pb-16">
@@ -450,17 +450,19 @@ function Shells() {
           <AppWindow className="size-5" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">Electron, Tauri or GTK: your pick of window</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">Electron, Tauri, GTK or WinUI: your pick of window</h2>
           <p className="mt-2 max-w-2xl text-pretty leading-relaxed">
-            Noctorium Electron, Noctorium Tauri and Noctorium GTK are the whole player, nothing cut down, running on
-            the same Kotlin engine as the desktop and the phone: every service, your library, lyrics, the equaliser,
-            downloads, Connect, your account and Stats. Electron and Tauri are for Windows, macOS and Linux; GTK is a
-            GTK 4 window for Linux that brings its own mpv and yt-dlp.
+            Noctorium Electron, Noctorium Tauri, Noctorium GTK and Noctorium WinUI are the whole player, nothing cut
+            down, running on the same Kotlin engine as the desktop and the phone: every service, your library, lyrics,
+            the equaliser, downloads, Connect, your account and Stats. Electron and Tauri are for Windows, macOS and
+            Linux; GTK is a GTK 4 window for Linux that brings its own mpv and yt-dlp; WinUI is a native Windows window
+            with a tray icon, the media keys and Start with Windows.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
             <GetIt href="/download#electron" label="Get Noctorium Electron" />
             <GetIt href="/download#tauri" label="Get Noctorium Tauri" />
             <GetIt href="/download#gtk" label="Get Noctorium GTK" />
+            <GetIt href="/download#winui" label="Get Noctorium WinUI" />
           </div>
         </div>
       </div>

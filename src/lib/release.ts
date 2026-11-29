@@ -85,6 +85,8 @@ export type Release = {
   electron: { windows?: Download; linux?: Download; macArm?: Download; macIntel?: Download };
   tauri: { windows?: Download; linux?: Download; macArm?: Download; macIntel?: Download };
   gtk: { linux?: Download };
+  /** Noctorium WinUI: the same, in a native WinUI 3 window for Windows. Missing before 0.45.0. */
+  winui: { windows?: Download };
   /** Noctorium Rust: the same player as one native program. */
   rust: {
     windows?: Download;
@@ -278,6 +280,7 @@ export async function latestRelease(): Promise<Release | null> {
       electron: shell('electron'),
       tauri: shell('tauri'),
       gtk: { linux: pick(assets, (n) => n.startsWith('noctorium-gtk-') && n.endsWith('linux-x64.tar.gz')) },
+      winui: { windows: pick(assets, (n) => n.startsWith('noctorium-winui-') && n.endsWith('windows-x64.zip')) },
       rust: {
         windows: pick(assets, (n) => rust(n) && n.endsWith('windows-x64.zip')),
         linux: pick(assets, (n) => rust(n) && n.endsWith('linux-x64.tar.gz')),
