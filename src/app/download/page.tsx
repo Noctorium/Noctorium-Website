@@ -21,7 +21,7 @@ function platforms(r: Release | null): Platform[] {
     {
       id: 'windows', label: 'Windows', action: 'Download for Windows',
       href: r?.installers.windows?.url ?? fallback, size: r?.installers.windows?.size,
-      note: 'A small installer that fetches the current Noctorium, checks it against its published checksum and installs it — and the CLI, Stats, Rust, Song Find, Electron, Tauri or GTK too, if you tick them. After that, Noctorium updates itself.',
+      note: 'A small installer that fetches the current Noctorium, checks it against its published checksum and installs it — and the CLI, Stats, Rust, Song Find, Electron, Tauri, GTK or WinUI too, if you tick them. After that, Noctorium updates itself.',
       files: present([['Noctorium setup .exe', r?.direct.windows], ['Noctorium .msi', r?.direct.windowsMsi]]),
       also: present([['Noctorium Installer CLI', r?.installers.windowsCli]]),
     },
