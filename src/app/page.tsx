@@ -38,6 +38,7 @@ import {
   KeyRound,
   WandSparkles,
   ArrowRight,
+  UsersRound,
 } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { WhatsNew } from '@/components/whats-new';
@@ -99,6 +100,7 @@ export default async function Home() {
 
       <Stats />
 
+      <ListenTogether />
       <PlayerMode />
 
       <AccountApp />
@@ -381,6 +383,30 @@ function Stats() {
               Open your statistics
             </a>
             <GetIt href="/download#stats" label="Get Noctorium Stats" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Listen Together, and the people to do it with. */
+function ListenTogether() {
+  return (
+    <section className="pb-16">
+      <div className="flex flex-col gap-5 rounded-xl border border-border/70 bg-card/50 p-6 text-muted-foreground backdrop-blur transition hover:border-primary/40 hover:bg-card/80 sm:flex-row sm:p-8">
+        <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-accent">
+          <UsersRound className="size-5" />
+        </div>
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">Listen together</h2>
+          <p className="mt-2 max-w-2xl text-pretty leading-relaxed">
+            Start a room and send its code: everybody in it hears the same song at the same moment, on any Noctorium
+            or in a browser. Everyone can add songs, and the host says who has the controls. Find your friends by
+            username, follow each other, and keep your profile public or for friends only.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm">
+            <GetIt href="https://listen.noctorium.xyz" label="Open a room in the browser" />
           </div>
         </div>
       </div>
