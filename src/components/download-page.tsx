@@ -103,30 +103,44 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
   );
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 sm:px-6">
+    <main className={classic
+      ? 'mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 sm:px-6'
+      : 'mx-auto flex min-h-dvh w-full max-w-[1280px] flex-col px-5 sm:px-8 lg:px-12'}>
       <SiteHeader classic={classic} />
 
-      <section className="pb-8 pt-6 text-center sm:pt-10">
-        <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl">Download Noctorium</h1>
-        <p className="mx-auto mt-3 max-w-lg text-pretty text-muted-foreground">
-          {r ? <>Version {r.version} — </> : null}free, open source, and it keeps itself up to date.
+      <section className={classic ? 'pb-8 pt-6 text-center sm:pt-10' : 'mx-auto w-full max-w-3xl pb-6 pt-10 sm:pb-8 sm:pt-14'}>
+        {!classic && r?.version && (
+          <p className="mb-3 text-sm font-medium text-accent">Latest release · v{r.version}</p>
+        )}
+        <h1 className={classic
+          ? 'text-balance text-4xl font-bold tracking-tight sm:text-5xl'
+          : 'site-display text-balance text-4xl font-bold sm:text-6xl'}>Download Noctorium</h1>
+        <p className={classic ? 'mx-auto mt-3 max-w-lg text-pretty text-muted-foreground' : 'mt-3 text-pretty text-muted-foreground'}>
+          {classic
+            ? <>{r ? <>Version {r.version} — </> : null}free, open source, and it keeps itself up to date.</>
+            : 'Choose your device for the installer, app, or terminal downloads.'}
         </p>
       </section>
 
       <section className="pb-16">
-        <DownloadPicker platforms={platforms(r)} extras={{ android: obtainium, terminal: oneLine }} />
+        <DownloadPicker platforms={platforms(r)} extras={{ android: obtainium, terminal: oneLine }} classic={classic} />
         <p className="mx-auto mt-4 flex max-w-lg items-start justify-center gap-2 text-center text-xs text-muted-foreground">
           <ShieldCheck className="mt-px size-4 shrink-0 text-accent/80" />
-          <span>
+          {classic ? <span>
             Every file is checked against the release&apos;s <code className="text-accent">SHA256SUMS.txt</code> before it is installed.{' '}
             <a href={RELEASES_PAGE} className="underline decoration-dotted underline-offset-4 hover:text-foreground">All files on the releases page</a>
-          </span>
+          </span> : <span>
+            The installer verifies downloaded files against the release checksums.{' '}
+            <a href={RELEASES_PAGE} className="underline underline-offset-4 hover:text-foreground">View releases and checksums</a>
+          </span>}
         </p>
       </section>
 
-      <section id="more" className="scroll-mt-8 pb-16">
-        <h2 className="mb-2 text-center text-2xl font-bold tracking-tight">More from Noctorium</h2>
-        <p className="mx-auto mb-6 max-w-lg text-center text-sm text-muted-foreground">Apps of their own, in the same release.</p>
+      <section id="more" className={classic ? 'scroll-mt-8 pb-16' : 'mx-auto w-full max-w-3xl scroll-mt-8 border-t border-border pb-16 pt-8'}>
+        <h2 className={classic ? 'mb-2 text-center text-2xl font-bold tracking-tight' : 'site-display mb-2 text-3xl font-bold'}>More from Noctorium</h2>
+        <p className={classic ? 'mx-auto mb-6 max-w-lg text-center text-sm text-muted-foreground' : 'mb-6 text-sm text-muted-foreground'}>
+          {classic ? 'Apps of their own, in the same release.' : 'Companion apps and other editions in the same release.'}
+        </p>
         {/* items-start: a tile opened to its files grows alone, rather than stretching the one beside it. */}
         <div className="grid items-start gap-3 sm:grid-cols-2">
           <AppTile id="cli" icon={<SquareTerminal className="size-5" />} title="Noctorium CLI" body="The whole player in a terminal, and noctorium web for every browser in the house."
