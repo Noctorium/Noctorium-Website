@@ -22,7 +22,7 @@ export function SiteHeader({ classic = false }: { classic?: boolean }) {
         <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-4 sm:gap-7">
           <Link href="/#features" className={`${navLink} hidden sm:inline-flex`}>Features</Link>
           <Link href="/supporters" className={`${navLink} hidden md:inline-flex`}>Supporters</Link>
-          <a href={DISCORD} className={`${navLink} hidden min-[390px]:inline-flex`}>Discord</a>
+          <a href={DISCORD} className={`${navLink} hidden min-[440px]:inline-flex`}>Discord</a>
           <Link href="/download" className="site-button site-button-primary gap-2 px-4 py-2 text-sm">
             <ArrowDownToLine aria-hidden className="size-4" /> Download
           </Link>

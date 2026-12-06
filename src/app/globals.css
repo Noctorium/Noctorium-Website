@@ -82,16 +82,4 @@
   .site-button-primary:hover {
     background: hsl(262 80% 60%);
   }
-
-  .site-button-secondary {
-    @apply border border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-card;
-  }
-
-  .site-panel {
-    @apply rounded-2xl border border-border bg-card/60;
-  }
-
-  .site-icon {
-    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-accent;
-  }
 }
