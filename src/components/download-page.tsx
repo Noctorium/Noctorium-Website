@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description: 'Noctorium for Windows, macOS, Linux, Android and iPhone, in a terminal, or in the browser.',
 };
 
+const POWERSHELL_INSTALL = 'irm https://noctorium.xyz/install | iex';
+const SHELL_INSTALL = 'curl -fsSL https://noctorium.xyz/install | sh';
+
 type Files = [string, Download | undefined][];
 const present = (files: Files) => files.filter((f): f is [string, Download] => Boolean(f[1])).map(([label, file]) => ({ label, file }));
 
@@ -76,8 +79,8 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
 
   const oneLine = (
     <div className="flex flex-col gap-2">
-      <CopyCommand label="Windows" command="irm https://noctorium.xyz/install | iex" />
-      <CopyCommand label="macOS, Linux" command="curl -fsSL https://noctorium.xyz/install | sh" />
+      <CopyCommand label="Windows" command={POWERSHELL_INSTALL} />
+      <CopyCommand label="macOS, Linux" command={SHELL_INSTALL} />
       <details className="mt-1">
         <summary className="cursor-pointer list-none text-center text-xs text-muted-foreground transition hover:text-foreground">
           <span className="underline decoration-dotted underline-offset-4">If this site is ever down: the same, straight from GitHub</span>
@@ -123,7 +126,15 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
       </section>
 
       <section className="pb-16">
-        <DownloadPicker platforms={platforms(r)} extras={{ android: obtainium, terminal: oneLine }} classic={classic} />
+        <DownloadPicker platforms={platforms(r)} extras={{
+          android: obtainium,
+          terminal: oneLine,
+          ...(!classic && {
+            windows: <PlatformInstaller label="Windows" command={POWERSHELL_INSTALL} />,
+            macos: <PlatformInstaller label="macOS" command={SHELL_INSTALL} />,
+            linux: <PlatformInstaller label="Linux" command={SHELL_INSTALL} />,
+          }),
+        }} classic={classic} />
         <p className="mx-auto mt-4 flex max-w-lg items-start justify-center gap-2 text-center text-xs text-muted-foreground">
           <ShieldCheck className="mt-px size-4 shrink-0 text-accent/80" />
           {classic ? <span>
@@ -170,6 +181,15 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
 
       <SiteFooter classic={classic} />
     </main>
+  );
+}
+
+function PlatformInstaller({ label, command }: { label: string; command: string }) {
+  return (
+    <>
+      <h3 className="mb-2 text-sm font-medium text-muted-foreground">One-line installer</h3>
+      <CopyCommand label={label} command={command} />
+    </>
   );
 }
 
