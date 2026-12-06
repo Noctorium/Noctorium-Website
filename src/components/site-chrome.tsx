@@ -14,7 +14,7 @@ const navLink = 'inline-flex items-center gap-2 text-sm text-muted-foreground tr
 export function SiteHeader({ classic = false }: { classic?: boolean }) {
   if (!classic) {
     return (
-      <header className="flex min-h-[76px] flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-border py-3.5">
+      <header className="site-header sticky top-0 z-50 -mx-5 flex min-h-[76px] flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-border px-5 py-3.5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight">
           <Image src="/noctorium.png" alt="" width={32} height={32} className="rounded-lg" />
           Noctorium

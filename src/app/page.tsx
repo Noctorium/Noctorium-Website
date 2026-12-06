@@ -50,16 +50,17 @@ export default async function Home() {
     <div className="mx-auto flex min-h-dvh max-w-[1280px] flex-col px-5 sm:px-8 lg:px-12">
       <SiteHeader />
       <main>
-        <section className="mx-auto flex max-w-4xl flex-col items-center pb-12 pt-14 text-center sm:pb-16 sm:pt-20">
-          <p className="text-sm font-medium text-muted-foreground">Free and open-source music player</p>
+        <section className="relative mx-auto flex max-w-4xl flex-col items-center pb-12 pt-14 text-center sm:pb-16 sm:pt-20">
+          <div aria-hidden className="hero-glow pointer-events-none absolute inset-x-0 top-4 -z-10 mx-auto h-72 max-w-2xl rounded-full bg-[radial-gradient(closest-side,hsl(var(--primary)/0.45),transparent)] blur-2xl" />
+          <p className="intro text-sm font-medium text-muted-foreground">Free and open-source music player</p>
           <h1 className="site-display mt-5 text-[clamp(2.75rem,8.5vw,7.25rem)] font-bold leading-[0.94]">
-            All your music.{' '}
-            <span className="block text-accent">One player.</span>
+            <span className="intro block [--d:120ms]">All your music.</span>{' '}
+            <span className="intro block text-accent [--d:260ms]"><span className="shimmer">One player.</span></span>
           </h1>
-          <p className="mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground sm:text-lg">
+          <p className="intro mt-6 max-w-md text-pretty leading-relaxed text-muted-foreground [--d:420ms] sm:text-lg">
             Search across your music services and play from one queue. Bring your likes and playlists with you.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <div className="intro mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 [--d:560ms]">
             <Link href="/download" className="site-button site-button-primary gap-2.5 px-5 py-3.5">
               <ArrowDownToLine aria-hidden className="size-[18px]" /> Download Noctorium
             </Link>
@@ -71,10 +72,10 @@ export default async function Home() {
 
         <div className="mx-auto max-w-4xl divide-y divide-border border-t border-border">
           <section id="features" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
-            <h2 className="site-display text-3xl font-semibold sm:text-4xl">What you can do</h2>
+            <h2 className="reveal site-display text-3xl font-semibold sm:text-4xl">What you can do</h2>
             <ul className="divide-y divide-border">
               {features.map(({ icon: Icon, title, body, href, action }) => (
-                <li key={title} className="grid grid-cols-[auto_1fr] gap-x-4 py-4 first:pt-0 last:pb-0 sm:gap-x-5">
+                <li key={title} className="reveal grid grid-cols-[auto_1fr] gap-x-4 py-4 first:pt-0 last:pb-0 sm:gap-x-5">
                   <Icon aria-hidden className="mt-0.5 size-5 text-accent" />
                   <div>
                     <h3 className="font-semibold">{title}</h3>
@@ -90,19 +91,26 @@ export default async function Home() {
             </ul>
           </section>
 
-          <section className="py-5 text-center" aria-labelledby="music-services">
-            <h2 id="music-services" className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Supported services</h2>
-            <ul className="flex flex-wrap justify-center gap-x-3 gap-y-2 text-sm font-medium sm:gap-x-8">
-              {services.map((service) => <li key={service}>{service}</li>)}
-            </ul>
+          <section className="reveal py-6 text-center" aria-labelledby="music-services">
+            <h2 id="music-services" className="mb-4 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Supported services</h2>
+            <div className="marquee overflow-hidden">
+              {/* The list twice, so the slide loops without a seam; the copy is hidden from screen readers. */}
+              <div className="marquee-track flex w-max">
+                {[false, true].map((copy) => (
+                  <ul key={String(copy)} aria-hidden={copy || undefined} className="flex shrink-0 gap-x-10 pr-10 text-base font-medium sm:gap-x-14 sm:pr-14">
+                    {services.map((service) => <li key={service} className="whitespace-nowrap transition-colors hover:text-accent">{service}</li>)}
+                  </ul>
+                ))}
+              </div>
+            </div>
           </section>
 
           <section id="install" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
-            <h2 className="site-display text-3xl font-semibold sm:text-4xl">Get Noctorium</h2>
+            <h2 className="reveal site-display text-3xl font-semibold sm:text-4xl">Get Noctorium</h2>
             <div>
               <ul className="divide-y divide-border">
                 {downloads.map(({ icon: Icon, label, detail, href }) => (
-                  <li key={label}>
+                  <li key={label} className="reveal">
                     <Link href={href} className="group flex items-center gap-4 rounded-sm py-4 text-foreground hover:text-accent sm:gap-5">
                       <Icon aria-hidden className="size-5 shrink-0 text-accent" />
                       <span className="min-w-0 flex-1">
@@ -122,9 +130,9 @@ export default async function Home() {
           </section>
 
           <section id="whats-new" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
-            <h2 className="site-display text-3xl font-semibold sm:text-4xl">What&apos;s new</h2>
+            <h2 className="reveal site-display text-3xl font-semibold sm:text-4xl">What&apos;s new</h2>
             {release && notes ? (
-              <details className="group border-y border-border">
+              <details className="reveal group border-y border-border">
                 <summary className="flex cursor-pointer list-none items-center gap-4 rounded-sm py-4 [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">Noctorium {release.version}</span>
