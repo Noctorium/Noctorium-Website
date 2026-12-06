@@ -3,7 +3,6 @@ import {
   ArrowDownToLine, ArrowRight, ArrowUpRight, AudioLines, ChevronDown,
   Laptop, MonitorSmartphone, Play, Search, SquareTerminal, UsersRound,
 } from 'lucide-react';
-import { PlayerPreview } from '@/components/player-preview';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { NoteBlocks, splitNotes } from '@/lib/notes';
 import { PLAYER, recentReleases, RELEASES_PAGE } from '@/lib/release';
@@ -69,10 +68,6 @@ export default async function Home() {
             </a>
           </div>
         </section>
-
-        <div className="pb-16 sm:pb-24">
-          <PlayerPreview />
-        </div>
 
         <div className="mx-auto max-w-4xl divide-y divide-border border-t border-border">
           <section id="features" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
