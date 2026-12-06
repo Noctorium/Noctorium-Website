@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import {
   ArrowDownToLine, ArrowRight, ArrowUpRight, AudioLines, ChevronDown,
-  MonitorSmartphone, Play, Search, SquareTerminal, UsersRound,
+  Laptop, MonitorSmartphone, Play, Search, SquareTerminal, UsersRound,
 } from 'lucide-react';
+import { PlayerPreview } from '@/components/player-preview';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { NoteBlocks, splitNotes } from '@/lib/notes';
 import { PLAYER, recentReleases, RELEASES_PAGE } from '@/lib/release';
@@ -21,7 +22,7 @@ const features = [
   {
     icon: AudioLines,
     title: 'Make the player yours',
-    body: 'Follow synced lyrics, adjust the equalizer, and choose your own theme and player layout.',
+    body: 'Follow synced lyrics word by word and tune the equalizer. Pick from over forty themes, fifteen fonts, moving backgrounds and player layouts, or make a theme of your own.',
   },
   {
     icon: UsersRound,
@@ -29,6 +30,11 @@ const features = [
     body: 'Share a room code and listen in sync. Everyone can add to the queue.',
     href: 'https://listen.noctorium.xyz',
     action: 'Open Listen Together',
+  },
+  {
+    icon: Laptop,
+    title: 'On every screen you have',
+    body: 'Windows, macOS, Linux, Android, iPhone, Android TV and your car, a terminal, or straight from the browser. Your likes and playlists follow you.',
   },
 ];
 
@@ -63,6 +69,10 @@ export default async function Home() {
             </a>
           </div>
         </section>
+
+        <div className="pb-16 sm:pb-24">
+          <PlayerPreview />
+        </div>
 
         <div className="mx-auto max-w-4xl divide-y divide-border border-t border-border">
           <section id="features" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
