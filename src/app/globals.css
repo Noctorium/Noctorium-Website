@@ -2,15 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * The application's own colours, so the page and the player look like one thing.
- *
- * `#8B5CF6` and `#D8B4FE` are NoctoriumPurpleStrong and NoctoriumLavender from Theme.kt, converted to the
- * HSL triples Tailwind wants. The page is dark because the player is: a night-coloured application with a
- * white brochure in front of it reads as two products.
- */
 @layer base {
   :root {
+    color-scheme: dark;
+    --background: 0 0% 0%;
+    --foreground: 260 25% 97%;
+    --card: 252 19% 10%;
+    --card-foreground: 260 25% 97%;
+    --muted: 253 15% 16%;
+    --muted-foreground: 253 11% 70%;
+    --primary: 262 82% 55%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 263 100% 80%;
+    --accent-foreground: 258 40% 12%;
+    --border: 255 15% 21%;
+    --ring: 263 100% 80%;
+    --radius: 0.75rem;
+  }
+
+  .classic-site {
     --background: 258 22% 5%;
     --foreground: 260 20% 96%;
     --card: 258 18% 9%;
@@ -23,22 +33,24 @@
     --accent-foreground: 258 40% 12%;
     --border: 258 16% 18%;
     --ring: 258 90% 66%;
-    --radius: 0.75rem;
+    @apply min-h-dvh bg-background text-foreground;
+    background-image:
+      radial-gradient(60rem 40rem at 50% -10rem, hsl(258 90% 66% / 0.16), transparent 70%),
+      radial-gradient(40rem 30rem at 85% 20%, hsl(269 97% 85% / 0.06), transparent 70%);
+    background-attachment: fixed;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    /* The violet cast the player's window has, rather than a flat black. */
-    background-image:
-      radial-gradient(60rem 40rem at 50% -10rem, hsl(258 90% 66% / 0.16), transparent 70%),
-      radial-gradient(40rem 30rem at 85% 20%, hsl(269 97% 85% / 0.06), transparent 70%);
-    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
   }
 
   /* Anything that moves here is decoration, and decoration stops when somebody asks it to. */
@@ -50,5 +62,92 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+@layer components {
+  .site-display {
+    letter-spacing: -0.065em;
+  }
+
+  .site-button {
+    @apply inline-flex items-center justify-center rounded-xl font-semibold transition-colors;
+  }
+
+  .site-button-primary {
+    @apply border border-primary bg-primary text-primary-foreground;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 4px 24px hsl(var(--primary) / 0.2);
+  }
+
+  .site-button-primary:hover {
+    background: hsl(262 80% 60%);
+  }
+
+  .site-button-secondary {
+    @apply border border-border bg-card/60 text-foreground hover:border-primary/60 hover:bg-card;
+  }
+
+  .site-panel {
+    @apply rounded-2xl border border-border bg-card/60;
+  }
+
+  .site-icon {
+    @apply inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-accent;
+  }
+
+  .record-art {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    aspect-ratio: 1.24;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid hsl(var(--primary) / 0.35);
+    border-radius: 1.5rem;
+    background: radial-gradient(ellipse at 58% 50%, #31176c, #130b26 63%, #08060d 100%);
+  }
+
+  .record-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgb(203 173 255 / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(203 173 255 / 0.09) 1px, transparent 1px);
+    background-position: center;
+    background-size: 30px 30px;
+    mask-image: radial-gradient(ellipse, black, transparent 83%);
+  }
+
+  .record-disc {
+    display: grid;
+    width: 66%;
+    max-width: 23rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #7356a8;
+    border-radius: 50%;
+    background:
+      conic-gradient(from 25deg, transparent, #b995ff55 16%, transparent 32%, transparent 44%, #9d68ff48 64%, transparent 78%),
+      repeating-radial-gradient(circle, #100c19 0 2px, #2d2141 3px 4px, #1d142c 5px 7px);
+    box-shadow: 0 14px 46px #040207c0, 0 0 60px #7f3bff33, inset 0 0 26px #05010e;
+  }
+
+  .record-label {
+    width: 38%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #0e0a17, 0 0 0 6px #9d6fe277;
+  }
+
+  .record-corner {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    color: hsl(var(--accent) / 0.72);
+  }
+
+  .record-corner-end {
+    inset: auto 1rem 1rem auto;
   }
 }
