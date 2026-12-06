@@ -64,14 +64,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="border-y border-border py-5 text-center" aria-labelledby="music-services">
-          <h2 id="music-services" className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Supported services</h2>
-          <ul className="flex flex-wrap justify-center gap-x-3 gap-y-2 text-sm font-medium sm:gap-x-8">
-            {services.map((service) => <li key={service}>{service}</li>)}
-          </ul>
-        </section>
-
-        <div className="mx-auto max-w-4xl divide-y divide-border">
+        <div className="mx-auto max-w-4xl divide-y divide-border border-t border-border">
           <section id="features" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
             <h2 className="site-display text-3xl font-semibold sm:text-4xl">What you can do</h2>
             <ul className="divide-y divide-border">
@@ -89,6 +82,13 @@ export default async function Home() {
                   </div>
                 </li>
               ))}
+            </ul>
+          </section>
+
+          <section className="py-5 text-center" aria-labelledby="music-services">
+            <h2 id="music-services" className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Supported services</h2>
+            <ul className="flex flex-wrap justify-center gap-x-3 gap-y-2 text-sm font-medium sm:gap-x-8">
+              {services.map((service) => <li key={service}>{service}</li>)}
             </ul>
           </section>
 
