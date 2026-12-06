@@ -4,6 +4,7 @@ import {
   Laptop, MicVocal, MonitorSmartphone, Palette, Play, Search, SquareTerminal, UsersRound, WifiOff,
 } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
+import { FeatureTourNav } from '@/components/feature-tour-nav';
 import { NoteBlocks, splitNotes } from '@/lib/notes';
 import { PLAYER, recentReleases, RELEASES_PAGE } from '@/lib/release';
 
@@ -116,22 +117,14 @@ export default async function Home() {
         </section>
 
         <div className="mx-auto max-w-4xl divide-y divide-border border-t border-border">
-          <section id="features" aria-labelledby="features-title" className="grid scroll-mt-24 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12">
-            <div className="self-start pt-10 md:sticky md:top-28 md:py-10">
-              <h2 id="features-title" className="site-display text-3xl font-semibold sm:text-4xl">What you can do</h2>
-              <nav aria-label="Feature tour" className="mt-6 hidden md:block">
-                <ul className="space-y-1">
-                  {features.map(({ id, topic }) => (
-                    <li key={id}>
-                      <a href={`#${id}`} className="block rounded-md px-2.5 py-2 text-sm text-muted-foreground hover:bg-card hover:text-accent">{topic}</a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
+          <section id="features" aria-labelledby="features-title" className="scroll-mt-24 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12">
+            <div className="contents md:sticky md:top-28 md:block md:self-start md:py-10">
+              <h2 id="features-title" className="site-display pb-4 pt-10 text-3xl font-semibold sm:text-4xl md:p-0">What you can do</h2>
+              <FeatureTourNav chapters={features.map(({ id, topic }) => ({ id, topic }))} />
             </div>
             <ul className="divide-y divide-border">
               {features.map(({ id, icon: Icon, title, body, href, action }) => (
-                <li id={id} key={id} className="flex min-h-[48svh] scroll-mt-24 items-center py-12 md:min-h-[60svh] md:py-16">
+                <li id={id} key={id} tabIndex={-1} className="flex min-h-[48svh] scroll-mt-36 items-center py-12 md:min-h-[60svh] md:scroll-mt-24 md:py-16">
                   <div className="reveal w-full focus-within:!animate-none">
                     <Icon aria-hidden className="mb-5 size-7 text-accent sm:mb-6 sm:size-8" />
                     <h3 className="site-display text-balance text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h3>
