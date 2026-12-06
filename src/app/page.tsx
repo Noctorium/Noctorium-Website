@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowDownToLine, ArrowRight, ArrowUpRight, AudioLines, Disc3, Globe,
-  Headphones, Library, MonitorSmartphone, Play, SquareTerminal, UsersRound,
+  ArrowDownToLine, ArrowRight, ArrowUpRight, AudioLines, Globe,
+  Library, MonitorSmartphone, Play, SquareTerminal, UsersRound,
 } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { WhatsNew } from '@/components/whats-new';
@@ -46,41 +46,28 @@ export default async function Home() {
     <div className="mx-auto flex min-h-dvh max-w-[1280px] flex-col px-5 sm:px-8 lg:px-12">
       <SiteHeader />
       <main>
-        <section className="grid items-center gap-8 pb-10 pt-12 sm:pb-14 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-[72px]">
-          <div>
-            <p className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-accent">
-              <Headphones aria-hidden className="size-4" /> Open-source music player
-            </p>
-            <h1 className="site-display text-[clamp(2.65rem,7.25vw,5.5rem)] font-bold leading-[0.99]">
-              All your music.<br />
-              <span className="text-accent">One player.</span>
-            </h1>
-            <p className="mt-6 max-w-[29rem] text-pretty leading-relaxed text-muted-foreground sm:text-lg">
-              Search across your music services, bring your likes and playlists, and play it all from one queue.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/download" className="site-button site-button-primary gap-2.5 px-5 py-3.5">
-                <ArrowDownToLine aria-hidden className="size-[18px]" /> Download Noctorium
-              </Link>
-              <a href={PLAYER} className="site-button site-button-secondary gap-2.5 px-5 py-3.5">
-                <Play aria-hidden className="size-[17px]" /> Open web player
-              </a>
-            </div>
-            {release?.version && (
-              <a href={RELEASES_PAGE} className="mt-5 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent">
-                Release {release.version} <ArrowUpRight aria-hidden className="size-3.5" />
-              </a>
-            )}
+        <section className="flex flex-col items-center py-12 text-center sm:py-16">
+          <Image src="/noctorium.png" alt="" width={72} height={72} className="rounded-2xl" priority />
+          <h1 className="site-display mt-6 text-balance text-[clamp(2.5rem,6.25vw,4.5rem)] font-bold leading-none">
+            All your music.{' '}
+            <span className="whitespace-nowrap text-accent">One player.</span>
+          </h1>
+          <p className="mt-4 max-w-lg text-pretty leading-relaxed text-muted-foreground sm:text-lg">
+            Search across your music services, bring your likes and playlists, and play it all from one queue.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/download" className="site-button site-button-primary gap-2.5 px-5 py-3.5">
+              <ArrowDownToLine aria-hidden className="size-[18px]" /> Download Noctorium
+            </Link>
+            <a href={PLAYER} className="site-button site-button-secondary gap-2.5 px-5 py-3.5">
+              <Play aria-hidden className="size-[17px]" /> Open web player
+            </a>
           </div>
-
-          <div aria-hidden className="record-art">
-            <div className="record-grid" />
-            <Disc3 className="record-corner size-5" />
-            <div className="record-disc">
-              <Image src="/noctorium.png" alt="" width={120} height={120} className="record-label" priority />
-            </div>
-            <AudioLines className="record-corner record-corner-end size-5" />
-          </div>
+          {release?.version && (
+            <a href={RELEASES_PAGE} className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-accent">
+              Release {release.version} <ArrowUpRight aria-hidden className="size-3.5" />
+            </a>
+          )}
         </section>
 
         <section aria-label="Supported services" className="border-y border-border py-5 sm:flex sm:items-baseline sm:gap-x-8">
