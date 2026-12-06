@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
-  ArrowDownToLine, ArrowRight, ArrowUpRight, AudioLines, ChevronDown,
-  Laptop, MonitorSmartphone, Play, Search, SquareTerminal, UsersRound,
+  ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, AudioLines, ChartNoAxesColumn, ChevronDown,
+  Laptop, MicVocal, MonitorSmartphone, Palette, Play, Search, SquareTerminal, UsersRound, WifiOff,
 } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { NoteBlocks, splitNotes } from '@/lib/notes';
@@ -14,26 +14,68 @@ const services = [
 
 const features = [
   {
+    id: 'search',
+    topic: 'Search & library',
     icon: Search,
-    title: 'Search across services',
-    body: 'Find songs, artists and playlists in one search. Keep your likes and playlists together and queue tracks from different services.',
+    title: 'Search once. Queue from anywhere.',
+    body: 'Look up songs, artists and playlists across your music services in one search. Your likes and playlists share a library, and tracks from different services can play in the same queue.',
   },
   {
-    icon: AudioLines,
-    title: 'Make the player yours',
-    body: 'Follow synced lyrics word by word and tune the equalizer. Pick from over forty themes, fifteen fonts, moving backgrounds and player layouts, or make a theme of your own.',
+    id: 'lyrics',
+    topic: 'Synced lyrics',
+    icon: MicVocal,
+    title: 'Follow every line.',
+    body: 'Read lyrics in time with the music, with word-by-word highlighting when lyrics support it. Switch between available sources from the player.',
   },
   {
+    id: 'customize',
+    topic: 'Customization',
+    icon: Palette,
+    title: 'Make the player yours.',
+    body: 'Choose a theme, change the font or try a different Now Playing layout. Adjust the equalizer to shape the sound and build your own theme to match.',
+  },
+  {
+    id: 'listen-together',
+    topic: 'Listen Together',
     icon: UsersRound,
-    title: 'Listen with friends',
-    body: 'Share a room code and listen in sync. Everyone can add to the queue.',
+    title: 'Same track. Same moment.',
+    body: 'Start a room, share the code and listen in sync with friends. Everyone can add songs to the queue, and the host decides who controls playback.',
     href: 'https://listen.noctorium.xyz',
     action: 'Open Listen Together',
   },
   {
+    id: 'offline',
+    topic: 'Offline listening',
+    icon: WifiOff,
+    title: 'Keep music for offline listening.',
+    body: 'Save a song or playlist before you go. The desktop app saves MP3s with their cover art, and the phone app can wait for Wi-Fi before downloading.',
+  },
+  {
+    id: 'listening-stats',
+    topic: 'Listening stats',
+    icon: ChartNoAxesColumn,
+    title: 'See what you come back to.',
+    body: 'With an optional Noctorium account, track your top songs and artists, listening streaks and recent plays across your devices.',
+    href: 'https://stats.noctorium.xyz',
+    action: 'Open listening stats',
+  },
+  {
+    id: 'song-find',
+    topic: 'Song Find',
+    icon: AudioLines,
+    title: 'Find the song you’re hearing.',
+    body: 'Noctorium Song Find identifies music from your microphone or what’s playing on your device, then links to the track on supported services.',
+    href: '/download#song-find',
+    action: 'Get Song Find',
+  },
+  {
+    id: 'devices',
+    topic: 'Devices',
     icon: Laptop,
-    title: 'On every screen you have',
-    body: 'Windows, macOS, Linux, Android, iPhone, Android TV and your car, a terminal, or straight from the browser. Your likes and playlists follow you.',
+    title: 'From your phone to your TV.',
+    body: 'Use Noctorium on Windows, macOS, Linux, Android and iPhone. There are options for Android TV, compatible cars, terminals and the web.',
+    href: '/download',
+    action: 'Find your download',
   },
 ];
 
@@ -50,7 +92,7 @@ export default async function Home() {
     <div className="mx-auto flex min-h-dvh max-w-[1280px] flex-col px-5 sm:px-8 lg:px-12">
       <SiteHeader />
       <main>
-        <section className="relative mx-auto flex max-w-4xl flex-col items-center pb-12 pt-14 text-center sm:pb-16 sm:pt-20">
+        <section className="relative mx-auto flex max-w-4xl flex-col items-center overflow-x-clip pb-12 pt-14 text-center sm:pb-16 sm:pt-20">
           <div aria-hidden className="hero-glow pointer-events-none absolute inset-x-0 top-4 -z-10 mx-auto h-72 max-w-2xl rounded-full bg-[radial-gradient(closest-side,hsl(var(--primary)/0.45),transparent)] blur-2xl" />
           <p className="intro text-sm font-medium text-muted-foreground">Free and open-source music player</p>
           <h1 className="site-display mt-5 text-[clamp(2.75rem,8.5vw,7.25rem)] font-bold leading-[0.94]">
@@ -68,22 +110,36 @@ export default async function Home() {
               <Play aria-hidden className="size-4 text-accent" /> Open web player
             </a>
           </div>
+          <a href="#features" className="intro mt-6 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground [--d:640ms] hover:text-accent">
+            Explore features <ArrowDown aria-hidden className="size-4" />
+          </a>
         </section>
 
         <div className="mx-auto max-w-4xl divide-y divide-border border-t border-border">
-          <section id="features" className="grid scroll-mt-8 gap-7 py-12 md:grid-cols-[1fr_1.65fr] md:gap-10 md:py-16">
-            <h2 className="reveal site-display text-3xl font-semibold sm:text-4xl">What you can do</h2>
+          <section id="features" aria-labelledby="features-title" className="grid scroll-mt-24 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12">
+            <div className="self-start pt-10 md:sticky md:top-28 md:py-10">
+              <h2 id="features-title" className="site-display text-3xl font-semibold sm:text-4xl">What you can do</h2>
+              <nav aria-label="Feature tour" className="mt-6 hidden md:block">
+                <ul className="space-y-1">
+                  {features.map(({ id, topic }) => (
+                    <li key={id}>
+                      <a href={`#${id}`} className="block rounded-md px-2.5 py-2 text-sm text-muted-foreground hover:bg-card hover:text-accent">{topic}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
             <ul className="divide-y divide-border">
-              {features.map(({ icon: Icon, title, body, href, action }) => (
-                <li key={title} className="reveal grid grid-cols-[auto_1fr] gap-x-4 py-4 first:pt-0 last:pb-0 sm:gap-x-5">
-                  <Icon aria-hidden className="mt-0.5 size-5 text-accent" />
-                  <div>
-                    <h3 className="font-semibold">{title}</h3>
-                    <p className="mt-1 text-pretty text-sm leading-relaxed text-muted-foreground">{body}</p>
+              {features.map(({ id, icon: Icon, title, body, href, action }) => (
+                <li id={id} key={id} className="flex min-h-[48svh] scroll-mt-24 items-center py-12 md:min-h-[60svh] md:py-16">
+                  <div className="reveal w-full focus-within:!animate-none">
+                    <Icon aria-hidden className="mb-5 size-7 text-accent sm:mb-6 sm:size-8" />
+                    <h3 className="site-display text-balance text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h3>
+                    <p className="mt-4 max-w-lg text-pretty leading-relaxed text-muted-foreground sm:text-lg">{body}</p>
                     {href && (
-                      <a href={href} className="mt-2 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-accent hover:underline">
+                      <Link href={href} className="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-medium text-accent hover:underline">
                         {action} <ArrowUpRight aria-hidden className="size-4" />
-                      </a>
+                      </Link>
                     )}
                   </div>
                 </li>
