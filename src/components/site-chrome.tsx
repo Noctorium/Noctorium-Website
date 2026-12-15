@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { Mark } from '@/components/mark';
-import { ArrowDownToLine, Download, Github, Heart, MessagesSquare, Send } from 'lucide-react';
-import { TELEGRAM } from '@/lib/release';
+import { Download, Github, Heart, MessagesSquare, Send } from 'lucide-react';
+import { SiteNav } from '@/components/site-nav';
+import { PLAYER, TELEGRAM } from '@/lib/release';
 
 export const GITHUB = 'https://github.com/Noctorium';
 
@@ -14,19 +15,12 @@ const navLink = 'inline-flex items-center gap-2 text-sm text-muted-foreground tr
 export function SiteHeader({ classic = false }: { classic?: boolean }) {
   if (!classic) {
     return (
-      <header className="site-header sticky top-0 z-50 -mx-5 flex min-h-[76px] flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-border px-5 py-3.5 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight">
-          <Mark size={32} className="rounded-lg" />
-          Noctorium
+      <header className="site-header sticky top-0 z-50 -mx-5 flex min-h-[72px] flex-wrap items-center justify-between gap-x-5 gap-y-2 border-b border-border/70 px-5 py-3 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+        <Link href="/" className="group flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight">
+          <Mark size={32} className="rounded-lg ring-1 ring-white/10 transition-transform duration-200 group-hover:scale-105" />
+          <span>Noctorium</span>
         </Link>
-        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-4 sm:gap-7">
-          <Link href="/#features" className={`${navLink} hidden sm:inline-flex`}>Features</Link>
-          <Link href="/supporters" className={`${navLink} hidden md:inline-flex`}>Supporters</Link>
-          <a href={DISCORD} className={`${navLink} hidden min-[440px]:inline-flex`}>Discord</a>
-          <Link href="/download" className="site-button site-button-primary gap-2 px-4 py-2 text-sm">
-            <ArrowDownToLine aria-hidden className="size-4" /> Download
-          </Link>
-        </nav>
+        <SiteNav discordUrl={DISCORD} githubUrl={GITHUB} playerUrl={PLAYER} />
       </header>
     );
   }
@@ -68,18 +62,33 @@ export function SiteHeader({ classic = false }: { classic?: boolean }) {
 export function SiteFooter({ classic = false }: { classic?: boolean }) {
   if (!classic) {
     return (
-      <footer className="mt-auto flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-border py-8 text-sm">
-        <div>
-          <Link href="/" className="font-bold text-foreground">Noctorium</Link>
-          <p className="mt-1 text-muted-foreground">Free and open source. Independent of the music services it supports.</p>
+      <footer className="mt-auto border-t border-border/80 py-10 text-sm">
+        <div className="grid gap-8 sm:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,0.8fr))]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2.5 font-bold text-foreground">
+              <Mark size={24} className="rounded-md ring-1 ring-white/10" />
+              Noctorium
+            </Link>
+            <p className="mt-2.5 max-w-xs text-pretty leading-relaxed text-muted-foreground">
+              Free and open-source music player. Independent of the music services it supports.
+            </p>
+          </div>
+          <nav aria-label="Product links" className="flex flex-col gap-2">
+            <span className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/80">Product</span>
+            <Link href="/download" className={navLink}>Download</Link>
+            <a href={PLAYER} className={navLink}>Web player</a>
+            <a href="https://listen.noctorium.xyz" className={navLink}>Listen Together</a>
+            <a href="https://stats.noctorium.xyz" className={navLink}>Listening stats</a>
+          </nav>
+          <nav aria-label="Community links" className="flex flex-col gap-2">
+            <span className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/80">Community</span>
+            <a href={GITHUB} className={navLink}>GitHub</a>
+            <a href={DISCORD} className={navLink}>Discord</a>
+            <a href={TELEGRAM} className={navLink}>Telegram</a>
+            <Link href="/supporters" className={navLink}>Supporters</Link>
+            <Link href="/old" className={navLink}>Classic site</Link>
+          </nav>
         </div>
-        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3">
-          <Link href="/supporters" className={navLink}>Supporters</Link>
-          <a href={GITHUB} className={navLink}>GitHub</a>
-          <a href={DISCORD} className={navLink}>Discord</a>
-          <a href={TELEGRAM} className={navLink}>Telegram</a>
-          <Link href="/old" className={navLink}>Classic site</Link>
-        </nav>
       </footer>
     );
   }

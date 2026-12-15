@@ -111,14 +111,19 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
       : 'mx-auto flex min-h-dvh w-full max-w-[1280px] flex-col px-5 sm:px-8 lg:px-12'}>
       <SiteHeader classic={classic} />
 
-      <section className={classic ? 'pb-8 pt-6 text-center sm:pt-10' : 'mx-auto w-full max-w-3xl pb-6 pt-10 sm:pb-8 sm:pt-14'}>
+      <section className={classic ? 'pb-8 pt-6 text-center sm:pt-10' : 'relative mx-auto w-full max-w-3xl pb-6 pt-10 sm:pb-8 sm:pt-14'}>
+        {!classic && (
+          <div aria-hidden className="pointer-events-none absolute -top-6 left-1/2 -z-10 h-56 w-full max-w-xl -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,hsl(var(--primary)/0.3),transparent)] blur-3xl" />
+        )}
         {!classic && r?.version && (
-          <p className="mb-3 text-sm font-medium text-accent">Latest release · v{r.version}</p>
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-3 py-1 text-xs font-medium text-accent">
+            Latest release · v{r.version}
+          </p>
         )}
         <h1 className={classic
           ? 'text-balance text-4xl font-bold tracking-tight sm:text-5xl'
           : 'site-display text-balance text-4xl font-bold sm:text-6xl'}>Download Noctorium</h1>
-        <p className={classic ? 'mx-auto mt-3 max-w-lg text-pretty text-muted-foreground' : 'mt-3 text-pretty text-muted-foreground'}>
+        <p className={classic ? 'mx-auto mt-3 max-w-lg text-pretty text-muted-foreground' : 'mt-3 max-w-xl text-pretty text-muted-foreground sm:text-lg'}>
           {classic
             ? <>{r ? <>Version {r.version} — </> : null}free, open source, and it keeps itself up to date.</>
             : 'Choose your device for the installer, app, or terminal downloads.'}
@@ -154,27 +159,27 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
         </p>
         {/* items-start: a tile opened to its files grows alone, rather than stretching the one beside it. */}
         <div className="grid items-start gap-3 sm:grid-cols-2">
-          <AppTile id="cli" icon={<SquareTerminal className="size-5" />} title="Noctorium CLI" body="The whole player in a terminal, and noctorium web for every browser in the house."
+          <AppTile id="cli" tag="Terminal" icon={<SquareTerminal className="size-5" />} title="Noctorium CLI" body="The whole player in a terminal, and noctorium web for every browser in the house."
             files={[['Windows', r?.cli.windows], ['Linux', r?.cli.linux], ['macOS, Apple silicon', r?.cli.macArm], ['macOS, Intel', r?.cli.macIntel]]} />
-          <AppTile id="electron" icon={<Atom className="size-5" />} title="Noctorium Electron" body="The whole player in its own window, on Noctorium's Kotlin engine."
+          <AppTile id="electron" tag="Desktop" icon={<Atom className="size-5" />} title="Noctorium Electron" body="The whole player in its own window, on Noctorium's Kotlin engine."
             files={[['Windows', r?.electron.windows], ['Linux', r?.electron.linux], ['macOS, Apple silicon', r?.electron.macArm], ['macOS, Intel', r?.electron.macIntel]]} />
-          <AppTile id="tauri" icon={<AppWindow className="size-5" />} title="Noctorium Tauri" body="The same, in a smaller native window."
+          <AppTile id="tauri" tag="Desktop" icon={<AppWindow className="size-5" />} title="Noctorium Tauri" body="The same, in a smaller native window."
             files={[['Windows', r?.tauri.windows], ['Linux (.deb)', r?.tauri.linux], ['macOS, Apple silicon', r?.tauri.macArm], ['macOS, Intel', r?.tauri.macIntel]]} />
-          <AppTile id="gtk" icon={<Monitor className="size-5" />} title="Noctorium GTK" body="The same, in a GTK 4 window for Linux, with mpv and yt-dlp inside."
+          <AppTile id="gtk" tag="Linux" icon={<Monitor className="size-5" />} title="Noctorium GTK" body="The same, in a GTK 4 window for Linux, with mpv and yt-dlp inside."
             files={[['Linux', r?.gtk.linux]]} />
-          <AppTile id="winui" icon={<LayoutGrid className="size-5" />} title="Noctorium WinUI" body="The same, in a native WinUI 3 window for Windows, with a tray icon, media keys and Start with Windows."
+          <AppTile id="winui" tag="Windows" icon={<LayoutGrid className="size-5" />} title="Noctorium WinUI" body="The same, in a native WinUI 3 window for Windows, with a tray icon, media keys and Start with Windows."
             files={[['Windows', r?.winui.windows]]} />
-          <AppTile id="rust" icon={<Zap className="size-5" />} title="Noctorium Rust" body="The same player as one small native program."
+          <AppTile id="rust" tag="Native" icon={<Zap className="size-5" />} title="Noctorium Rust" body="The same player as one small native program."
             files={[['Windows', r?.rust.windows], ['Linux', r?.rust.linux], ['macOS, Apple silicon', r?.rust.macArm], ['macOS, Intel', r?.rust.macIntel]]} />
           {r?.lite && (
-            <AppTile id="lite" icon={<Feather className="size-5" />} title="Noctorium Lite" body="Noctorium for Android in about 130 KB, for any phone from Android 5."
+            <AppTile id="lite" tag="Lightweight" icon={<Feather className="size-5" />} title="Noctorium Lite" body="Noctorium for Android in about 130 KB, for any phone from Android 5."
               files={[['Android', r.lite]]} />
           )}
-          <AppTile id="stats" icon={<ChartColumn className="size-5" />} title="Noctorium Stats" body="Your listening, in figures, from your Noctorium account."
+          <AppTile id="stats" tag="Companion" icon={<ChartColumn className="size-5" />} title="Noctorium Stats" body="Your listening, in figures, from your Noctorium account."
             files={[['Windows', r?.stats.windows], ['Linux', r?.stats.linux], ['macOS, Apple silicon', r?.stats.macArm], ['macOS, Intel', r?.stats.macIntel], ['Android', r?.stats.android]]} />
-          <AppTile id="account" icon={<UserRound className="size-5" />} title="Noctorium Account" body="Your account's picture, password, two-step and scrobbling, without a browser."
+          <AppTile id="account" tag="Companion" icon={<UserRound className="size-5" />} title="Noctorium Account" body="Your account's picture, password, two-step and scrobbling, without a browser."
             files={[['Windows', r?.account.windows], ['Linux', r?.account.linux], ['macOS, Apple silicon', r?.account.macArm], ['macOS, Intel', r?.account.macIntel], ['Android', r?.account.android]]} />
-          <AppTile id="song-find" icon={<AudioLines className="size-5" />} title="Noctorium Song Find" body="Which song is this? From the microphone or what is playing."
+          <AppTile id="song-find" tag="Companion" icon={<AudioLines className="size-5" />} title="Noctorium Song Find" body="Which song is this? From the microphone or what is playing."
             files={[['Windows', r?.songFind.windows], ['Linux', r?.songFind.linux], ['macOS, Apple silicon', r?.songFind.macArm], ['macOS, Intel', r?.songFind.macIntel], ['Android', r?.songFind.android]]} />
         </div>
       </section>
@@ -194,15 +199,18 @@ function PlatformInstaller({ label, command }: { label: string; command: string 
 }
 
 /** One of the other apps: its name and what it is, opening to its files. */
-function AppTile({ id, icon, title, body, files }: { id: string; icon: React.ReactNode; title: string; body: string; files: Files }) {
+function AppTile({ id, tag, icon, title, body, files }: { id: string; tag?: string; icon: React.ReactNode; title: string; body: string; files: Files }) {
   const list = present(files);
   return (
-    <details id={id} className="group scroll-mt-8 rounded-xl border border-border/70 bg-card/50 transition hover:border-primary/40 open:border-primary/40">
-      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-xl p-4 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 [&::-webkit-details-marker]:hidden">
-        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-accent">{icon}</span>
+    <details id={id} className="group scroll-mt-24 rounded-2xl border border-border/75 bg-card/50 backdrop-blur-sm transition hover:border-primary/45 open:border-primary/45">
+      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl p-4 outline-none focus-visible:ring-2 focus-visible:ring-primary/60 [&::-webkit-details-marker]:hidden">
+        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/15 text-accent">{icon}</span>
         <span className="min-w-0 flex-1">
-          <span className="block font-semibold text-foreground">{title}</span>
-          <span className="block text-sm text-muted-foreground">{body}</span>
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-foreground">{title}</span>
+            {tag && <span className="rounded-full border border-border/70 bg-background/50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">{tag}</span>}
+          </span>
+          <span className="mt-0.5 block text-sm text-muted-foreground">{body}</span>
         </span>
         <ChevronDown className="size-4 shrink-0 text-muted-foreground transition group-open:rotate-180" />
       </summary>

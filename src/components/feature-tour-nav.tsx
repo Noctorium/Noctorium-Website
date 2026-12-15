@@ -36,27 +36,30 @@ export function FeatureTourNav({ chapters }: { chapters: Chapter[] }) {
     };
   }, [chapters]);
 
-  const links = chapters.map(({ id, topic }) => (
+  const links = chapters.map(({ id, topic }, index) => (
     <li key={id}>
       <a
         href={`#${id}`}
         aria-current={active.id === id ? 'location' : undefined}
         onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
-        className="block rounded-md border-l-2 border-transparent px-2.5 py-2 text-sm text-muted-foreground hover:bg-card hover:text-accent aria-[current=location]:border-accent aria-[current=location]:bg-primary/10 aria-[current=location]:text-accent"
+        className="group flex items-center gap-2.5 rounded-lg border-l-2 border-transparent px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-card/70 hover:text-foreground aria-[current=location]:border-accent aria-[current=location]:bg-primary/15 aria-[current=location]:font-medium aria-[current=location]:text-accent"
       >
-        {topic}
+        <span className="font-mono text-[11px] tabular-nums opacity-55 group-aria-[current=location]:opacity-100">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        <span>{topic}</span>
       </a>
     </li>
   ));
 
   return (
-    <nav aria-label="Feature tour" className="sticky top-[76px] z-10 self-start border-b border-border bg-background py-2 md:static md:mt-6 md:border-0 md:bg-transparent md:p-0">
+    <nav aria-label="Feature tour" className="sticky top-[72px] z-10 -mx-5 self-start border-b border-border/70 bg-background/85 px-5 py-2 backdrop-blur-md sm:-mx-8 sm:px-8 md:static md:mx-0 md:mt-6 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
       <details className="group relative md:hidden">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-md px-2.5 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
-          <span><span className="text-muted-foreground">Features</span> <span aria-hidden> / </span> {active.topic}</span>
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-2 text-sm font-medium text-accent [&::-webkit-details-marker]:hidden">
+          <span><span className="text-muted-foreground">Features</span> <span aria-hidden className="mx-1 text-border">/</span> {active.topic}</span>
           <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
         </summary>
-        <ul className="absolute inset-x-0 top-full max-h-[55svh] space-y-1 overflow-y-auto rounded-xl border border-border bg-background p-2 shadow-xl shadow-black/50">
+        <ul className="absolute inset-x-0 top-full mt-1 max-h-[55svh] space-y-1 overflow-y-auto rounded-xl border border-border bg-background/95 p-2 shadow-2xl shadow-black/70 backdrop-blur-md">
           {links}
         </ul>
       </details>

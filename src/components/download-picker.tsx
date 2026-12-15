@@ -127,11 +127,11 @@ export function DownloadPicker({ platforms, extras, classic = false }: {
               onClick={() => choose(p.id)}
               onKeyDown={(event) => navigateTabs(event, index)}
               className={cn(
-                'inline-flex shrink-0 items-center gap-2 border text-sm font-medium transition',
-                classic ? 'rounded-full px-4 py-2' : 'min-h-11 rounded-lg px-2.5 py-2',
+                'inline-flex shrink-0 items-center justify-center gap-2 border text-sm font-medium transition-all duration-150',
+                classic ? 'rounded-full px-4 py-2' : 'min-h-11 rounded-xl px-3 py-2',
                 p.id === platform.id
-                  ? 'border-primary/60 bg-primary/15 text-foreground'
-                  : 'border-border/70 bg-card/40 text-muted-foreground hover:border-primary/40 hover:text-foreground',
+                  ? 'border-primary/70 bg-primary/20 text-foreground shadow-sm shadow-primary/20'
+                  : 'border-border/75 bg-card/45 text-muted-foreground hover:border-primary/40 hover:bg-card/75 hover:text-foreground',
               )}
             >
               <TabIcon aria-hidden className="size-4 shrink-0" />
