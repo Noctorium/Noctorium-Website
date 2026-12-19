@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppWindow, Atom, AudioLines, ChartColumn, ChevronDown, Feather, LayoutGrid, Monitor, ShieldCheck, SquareTerminal, UserRound, Zap } from 'lucide-react';
+import { AppWindow, AudioLines, ChartColumn, ChevronDown, Feather, ShieldCheck, SquareTerminal, UserRound } from 'lucide-react';
 import { CopyCommand } from '@/components/copy-command';
 import { DownloadPicker, type Platform } from '@/components/download-picker';
 import { ObtainiumButtons } from '@/components/obtainium';
@@ -24,7 +24,7 @@ function platforms(r: Release | null): Platform[] {
     {
       id: 'windows', label: 'Windows', action: 'Download for Windows',
       href: r?.installers.windows?.url ?? fallback, size: r?.installers.windows?.size,
-      note: 'A small installer that fetches the current Noctorium, checks it against its published checksum and installs it — and the CLI, Stats, Rust, Song Find, Electron, Tauri, GTK or WinUI too, if you tick them. After that, Noctorium updates itself.',
+      note: 'A small installer that fetches the current Noctorium, checks it against its published checksum and installs it — and the CLI, Stats or Song Find too, if you tick them. After that, Noctorium updates itself.',
       files: present([['Noctorium setup .exe', r?.direct.windows], ['Noctorium .msi', r?.direct.windowsMsi]]),
       also: present([['Noctorium Installer CLI', r?.installers.windowsCli]]),
     },
@@ -67,7 +67,7 @@ function platforms(r: Release | null): Platform[] {
     },
     {
       id: 'terminal', label: 'Terminal', action: 'Get the CLI', href: '#cli',
-      note: 'The whole player in a terminal — covers, synced lyrics, every theme, by keyboard or mouse. Or install anything with one line: it asks which of Noctorium, the CLI, Stats, Rust and Song Find you want.',
+      note: 'The whole player in a terminal — covers, synced lyrics, every theme, by keyboard or mouse. Or install anything with one line: it asks which of Noctorium, the CLI, Stats and Song Find you want.',
       files: present([['CLI for Windows', r?.cli.windows], ['CLI for Linux', r?.cli.linux], ['CLI for Apple silicon', r?.cli.macArm], ['CLI for an Intel Mac', r?.cli.macIntel]]),
     },
   ];
@@ -161,16 +161,8 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
         <div className="grid items-start gap-3 sm:grid-cols-2">
           <AppTile id="cli" tag="Terminal" icon={<SquareTerminal className="size-5" />} title="Noctorium CLI" body="The whole player in a terminal, and noctorium web for every browser in the house."
             files={[['Windows', r?.cli.windows], ['Linux', r?.cli.linux], ['macOS, Apple silicon', r?.cli.macArm], ['macOS, Intel', r?.cli.macIntel]]} />
-          <AppTile id="electron" tag="Desktop" icon={<Atom className="size-5" />} title="Noctorium Electron" body="The whole player in its own window, on Noctorium's Kotlin engine."
-            files={[['Windows', r?.electron.windows], ['Linux', r?.electron.linux], ['macOS, Apple silicon', r?.electron.macArm], ['macOS, Intel', r?.electron.macIntel]]} />
-          <AppTile id="tauri" tag="Desktop" icon={<AppWindow className="size-5" />} title="Noctorium Tauri" body="The same, in a smaller native window."
-            files={[['Windows', r?.tauri.windows], ['Linux (.deb)', r?.tauri.linux], ['macOS, Apple silicon', r?.tauri.macArm], ['macOS, Intel', r?.tauri.macIntel]]} />
-          <AppTile id="gtk" tag="Linux" icon={<Monitor className="size-5" />} title="Noctorium GTK" body="The same, in a GTK 4 window for Linux, with mpv and yt-dlp inside."
-            files={[['Linux', r?.gtk.linux]]} />
-          <AppTile id="winui" tag="Windows" icon={<LayoutGrid className="size-5" />} title="Noctorium WinUI" body="The same, in a native WinUI 3 window for Windows, with a tray icon, media keys and Start with Windows."
-            files={[['Windows', r?.winui.windows]]} />
-          <AppTile id="rust" tag="Native" icon={<Zap className="size-5" />} title="Noctorium Rust" body="The same player as one small native program."
-            files={[['Windows', r?.rust.windows], ['Linux', r?.rust.linux], ['macOS, Apple silicon', r?.rust.macArm], ['macOS, Intel', r?.rust.macIntel]]} />
+          <AppTile id="front-ends" tag="Desktop" icon={<AppWindow className="size-5" />} title="Front ends" body="Noctorium in an Electron, Tauri, GTK, WinUI or Rust window. Downloaded from inside Noctorium."
+            files={[]} instead="Open Noctorium, then Settings › Front end. Each one is downloaded for your system and opens on Noctorium's own player." />
           {r?.lite && (
             <AppTile id="lite" tag="Lightweight" icon={<Feather className="size-5" />} title="Noctorium Lite" body="Noctorium for Android in about 130 KB, for any phone from Android 5."
               files={[['Android', r.lite]]} />
@@ -199,7 +191,7 @@ function PlatformInstaller({ label, command }: { label: string; command: string 
 }
 
 /** One of the other apps: its name and what it is, opening to its files. */
-function AppTile({ id, tag, icon, title, body, files }: { id: string; tag?: string; icon: React.ReactNode; title: string; body: string; files: Files }) {
+function AppTile({ id, tag, icon, title, body, files, instead }: { id: string; tag?: string; icon: React.ReactNode; title: string; body: string; files: Files; instead?: string }) {
   const list = present(files);
   return (
     <details id={id} className="group scroll-mt-24 rounded-2xl border border-border/75 bg-card/50 backdrop-blur-sm transition hover:border-primary/45 open:border-primary/45">
@@ -220,7 +212,7 @@ function AppTile({ id, tag, icon, title, body, files }: { id: string; tag?: stri
             <span>{label}</span>
             <span className="shrink-0 text-xs opacity-60">{file.size}</span>
           </a>
-        )) : <a href={RELEASES_PAGE} className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground">On the releases page</a>}
+        )) : instead ? <p className="px-4 py-2.5 text-sm text-muted-foreground">{instead}</p> : <a href={RELEASES_PAGE} className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground">On the releases page</a>}
       </div>
     </details>
   );
