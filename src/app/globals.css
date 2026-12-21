@@ -129,6 +129,21 @@
   .surface-card:hover {
     @apply border-primary/40 bg-card/75;
   }
+
+  /* Docs and the privacy policy: long text, kept readable. */
+  .doc-prose { @apply leading-relaxed text-foreground/90; }
+  .doc-prose > p, .doc-prose > ul, .doc-prose > pre { @apply mt-4; }
+  .doc-prose .lead { @apply mt-3 text-lg text-muted-foreground; }
+  .doc-prose h2 { @apply mt-10 text-2xl font-semibold tracking-tight text-foreground; }
+  .doc-prose h3 { @apply mt-6 text-lg font-semibold text-foreground; }
+  .doc-prose ul { @apply list-disc space-y-1.5 pl-5; }
+  .doc-prose .not-prose { list-style: none; padding: 0; }
+  .doc-prose a:not(.surface-card) { @apply text-accent underline decoration-dotted underline-offset-4 hover:text-foreground; }
+  .doc-prose code { @apply rounded bg-muted px-1 py-0.5 text-[0.9em]; }
+  .doc-prose pre { @apply overflow-x-auto rounded-xl border border-border/80 bg-card/60 p-4 text-sm; }
+  .doc-prose table { @apply mt-4 w-full border-collapse text-sm; }
+  .doc-prose th, .doc-prose td { @apply border-b border-border/70 px-2 py-2 text-left align-top; }
+  .doc-prose th { @apply font-semibold text-foreground; }
 }
 
 /* Motion. All of it sits behind no-preference, so "reduce motion" gets the plain, still page. */

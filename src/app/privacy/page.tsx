@@ -1,0 +1,176 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { DocLayout } from '@/components/doc-layout';
+import { DISCORD, GITHUB } from '@/components/site-chrome';
+
+export const metadata: Metadata = {
+  title: 'Privacy policy — Noctorium',
+  description: 'What the Noctorium account keeps about you, why, who else sees it, and how to delete it.',
+};
+
+/**
+ * Written from what the account server, the stats service and the RPC servers store (their db/schema.sql). A change
+ * to what they keep changes this page in the same step, with a new date.
+ */
+export default function Privacy() {
+  return (
+    <DocLayout title="Privacy policy" current="privacy">
+      <p className="lead">Last updated 21 December 2026.</p>
+      <p>
+        This page covers the <b>Noctorium account</b> (account.noctorium.xyz) and the services built on it: listening
+        stats, profiles, Connect, and the Discord, Telegram, Last.fm and ListenBrainz links. Noctorium is a free,
+        open-source project. The code that stores everything below is public on{' '}
+        <a href={GITHUB}>GitHub</a>, so you can check this page against it.
+      </p>
+      <p>
+        The short version: we keep what the features need, nothing to show you ads, and we never sell anything. Delete
+        your account and it is all gone.
+      </p>
+
+      <h2>Without an account</h2>
+      <p>
+        Noctorium works without an account, and then none of this applies. Music comes straight from the services you
+        use, under their own privacy policies. The apps check GitHub for updates. Noctorium Lite, the iPhone app and the{' '}
+        <a href="https://music.noctorium.xyz">web player</a> search through music.noctorium.xyz, which keeps nothing
+        but the hosting&apos;s ordinary request logs (see below). Your library, likes and settings in the apps stay on
+        your device.
+      </p>
+
+      <h2>What the account keeps</h2>
+      <table>
+        <thead>
+          <tr><th>What</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Your email address, display name and username</td>
+            <td>To sign you in and to show your profile. An account made with Telegram has no email.</td>
+          </tr>
+          <tr>
+            <td>Your password, as a scrypt hash</td>
+            <td>To check it when you sign in. The password itself is never stored.</td>
+          </tr>
+          <tr>
+            <td>Your profile picture, if you add one</td>
+            <td>To show on your profile and in the apps.</td>
+          </tr>
+          <tr>
+            <td>
+              Each song you play while signed in: the service, the song&apos;s id, title and artist, how long you
+              listened and when
+            </td>
+            <td>Your listening stats. Totals are counted from these, so they can always be corrected.</td>
+          </tr>
+          <tr>
+            <td>What you are playing now, and your last ten songs</td>
+            <td>The &ldquo;now playing&rdquo; on your profile, and Jump back in on all your devices.</td>
+          </tr>
+          <tr>
+            <td>Who you follow and who follows you; whether your profile is private; whether it shows your listening</td>
+            <td>Profiles and friends.</td>
+          </tr>
+          <tr>
+            <td>Your Discord or Telegram account id and name, if you sign in with them</td>
+            <td>To sign you in with them.</td>
+          </tr>
+          <tr>
+            <td>Two-step verification settings: the authenticator secret (encrypted) and backup codes (hashed)</td>
+            <td>To ask for your codes when you sign in.</td>
+          </tr>
+          <tr>
+            <td>When the account was made</td>
+            <td>Shown on the account page.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Linked services</h2>
+      <p>These are kept only if you link them, and stop the moment you unlink.</p>
+      <ul>
+        <li>
+          <b>Discord status:</b> your Discord account id, name and the access tokens Discord gives us (encrypted), so
+          your Discord status can show what you are playing.
+        </li>
+        <li>
+          <b>Telegram status:</b> your Telegram account id and name, and a session (encrypted) that lets us change your
+          Telegram bio to show what you are playing. We keep the bio you had before and put it back when the music
+          stops.
+        </li>
+        <li>
+          <b>Last.fm and ListenBrainz:</b> your username there and the key they give us (encrypted), so the songs you
+          play are scrobbled to them. What they do with your scrobbles is up to their own policies.
+        </li>
+        <li>
+          <b>Stats bot for Telegram:</b> knows you by the Telegram account you sign in to Noctorium with. It shows your
+          stats to you, and posts them in a chat only when you do.
+        </li>
+      </ul>
+
+      <h2>Who can see what</h2>
+      <ul>
+        <li>
+          <b>Your profile</b> is seen only by people signed in to a Noctorium account. A public profile shows them your
+          name, username, picture, what you play now and your last plays. A private one shows the rest only to your
+          friends (people you follow who follow you back).
+        </li>
+        <li>
+          You can stop your profile showing your listening at all under <b>Your Noctorium profile</b> in the app, or on
+          the account page.
+        </li>
+        <li>Your email address, stats and linked services are never shown to anybody else.</li>
+        <li>
+          <b>Connect</b> gives your devices a key, worked out from your account, to find each other on your own
+          network. It is never stored, and the devices talk to each other directly.
+        </li>
+      </ul>
+
+      <h2>Who else handles it</h2>
+      <ul>
+        <li>
+          <b>Vercel</b> runs the servers, and <b>Neon</b> runs the database. Both may be in a different country from
+          yours.
+        </li>
+        <li>
+          Vercel keeps ordinary request logs, including IP addresses, for a short time, for running and protecting the
+          service. To slow down people guessing passwords, we count sign-in attempts per IP address, but store only a
+          scrambled (hashed) form of it, and the count resets within an hour.
+        </li>
+        <li>Discord, Telegram, Last.fm and ListenBrainz, only if you link them, as above.</li>
+      </ul>
+      <p>There are no ads, no analytics, no tracking pixels, and nothing is sold or shared for marketing.</p>
+
+      <h2>Cookies</h2>
+      <p>
+        The account site sets only the cookies it needs to work: one that keeps you signed in (for up to 90 days, or
+        until you sign out), and short-lived ones while you sign in with Telegram or enter two-step codes. No other
+        cookies, and none from anybody else. The apps keep a sign-in token on your device instead.
+      </p>
+
+      <h2>How long it is kept, and deleting it</h2>
+      <p>
+        Everything is kept while you have the account. <b>Delete my account</b> on the account page deletes the account
+        and everything above at once, for good: your plays, stats, profile, picture, follows and linked services. Unlinking a
+        service deletes what was kept for it. Copies may remain in the database&apos;s backups for a short time until
+        they roll over.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can see your data on the account page and your stats page, change it there, and delete it. If you want a
+        copy of what is stored about you, or have any question about this policy, ask us on{' '}
+        <a href={DISCORD}>Discord</a> or open an issue on <a href={GITHUB}>GitHub</a>. Depending on where you live
+        (for example in the EU or UK) you may have further rights over your data, including to complain to your data
+        protection authority.
+      </p>
+
+      <h2>Children</h2>
+      <p>The Noctorium account is not meant for children under 13, and we do not knowingly keep accounts for them.</p>
+
+      <h2>Changes</h2>
+      <p>
+        If what we keep changes, this page changes with it, with a new date at the top. Big changes are announced in
+        the release notes. See also the <Link href="/docs/noctorium-account">account docs</Link>.
+      </p>
+    </DocLayout>
+  );
+}

@@ -28,6 +28,9 @@ export function SiteNav({ discordUrl, githubUrl, playerUrl }: SiteNavProps) {
         <Link href="/#features" className={linkClass(false)}>
           Features
         </Link>
+        <Link href="/docs" className={linkClass(pathname.startsWith('/docs'))}>
+          Docs
+        </Link>
         <Link href="/supporters" className={linkClass(pathname === '/supporters')}>
           Supporters
         </Link>
@@ -99,6 +102,18 @@ export function SiteNav({ discordUrl, githubUrl, playerUrl }: SiteNavProps) {
             >
               <Play aria-hidden className="size-3.5 text-accent" /> Web player
             </a>
+            <Link
+              href="/docs"
+              onClick={() => setOpen(false)}
+              className={cn(
+                'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                pathname.startsWith('/docs')
+                  ? 'bg-primary/15 text-accent'
+                  : 'text-muted-foreground hover:bg-card hover:text-foreground',
+              )}
+            >
+              Docs
+            </Link>
             <Link
               href="/supporters"
               onClick={() => setOpen(false)}

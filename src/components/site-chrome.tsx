@@ -79,6 +79,8 @@ export function SiteFooter({ classic = false }: { classic?: boolean }) {
             <a href={PLAYER} className={navLink}>Web player</a>
             <a href="https://listen.noctorium.xyz" className={navLink}>Listen Together</a>
             <a href="https://stats.noctorium.xyz" className={navLink}>Listening stats</a>
+            <Link href="/docs" className={navLink}>Docs</Link>
+            <Link href="/privacy" className={navLink}>Privacy policy</Link>
           </nav>
           <nav aria-label="Community links" className="flex flex-col gap-2">
             <span className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/80">Community</span>

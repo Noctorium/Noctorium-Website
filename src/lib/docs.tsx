@@ -1,0 +1,368 @@
+import type { ReactNode } from 'react';
+import Link from 'next/link';
+
+/** Where a setting is in the desktop app, as Settings shows it: "Look › Player bar". */
+function Setting({ children }: { children: ReactNode }) {
+  return <span className="whitespace-nowrap rounded-md bg-muted px-1.5 py-0.5 text-[0.92em] text-foreground">{children}</span>;
+}
+
+export type DocPage = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** "use" for listeners, "build" for people writing code against Noctorium. */
+  group: 'use' | 'build';
+  body: ReactNode;
+};
+
+/**
+ * The docs, in the order the index lists them. Written from what the apps do in 0.74; a release that changes one of
+ * these features changes its page in the same step as its notes.
+ */
+export const DOCS: DocPage[] = [
+  {
+    slug: 'getting-started',
+    title: 'Getting started',
+    summary: 'Install Noctorium, sign in to your music services and play your first song.',
+    group: 'use',
+    body: (
+      <>
+        <h2>Install</h2>
+        <p>
+          The <Link href="/download">download page</Link> picks the right file for your device. On a computer, the
+          quickest way is one line in a terminal:
+        </p>
+        <pre>irm https://noctorium.xyz/install | iex</pre>
+        <p>on Windows (PowerShell), or on macOS and Linux:</p>
+        <pre>curl -fsSL https://noctorium.xyz/install | sh</pre>
+        <p>
+          Android phones, Android TV and Android Auto install from the APK on the download page, and can stay up to date
+          through Obtainium. The iPhone and iPad app is not on the App Store: install the .ipa with AltStore or
+          SideStore. Or skip installing and use the <a href="https://music.noctorium.xyz">web player</a>.
+        </p>
+        <h2>The first start</h2>
+        <p>
+          The first time it opens, Noctorium walks you through a short setup: a quick path that picks sensible defaults,
+          or your own way through the look, your taste and the sound. Everything it asks can be changed later in
+          Settings, and the search box at the top of Settings finds any setting by name, or by what you would call it.
+        </p>
+        <h2>Add your music</h2>
+        <p>
+          Search works without signing in to anything. Signing in to a service brings in your own library: its liked
+          songs and playlists show up in Library and the sidebar. See <Link href="/docs/music-services">Music services</Link>.
+        </p>
+        <h2>Updates</h2>
+        <p>
+          The desktop apps and the Android apps tell you when a new version is out and update themselves. How it checks
+          is under <Setting>About › Updates</Setting>.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'music-services',
+    title: 'Music services',
+    summary: 'Which services Noctorium plays from, and what signing in to each one adds.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          Noctorium plays from YouTube Music, SoundCloud, Bandcamp, Spotify, VK Music, Deezer, Tidal and Apple Music.
+          It is not made by, or affiliated with, any of them. You use your own accounts, and they stay between your
+          device and the service.
+        </p>
+        <h2>Signing in</h2>
+        <p>
+          Each service has its own page under <Setting>Services</Setting> in Settings. Signed in, your liked songs,
+          playlists and saved albums join your Library and the sidebar.
+        </p>
+        <h2>Searching</h2>
+        <p>
+          Search looks across the services at once, and the filters above the results narrow it to one. You can also
+          paste a link from any of them, or from TikTok, with <b>Paste link</b> in the sidebar.
+        </p>
+        <h2>Where the sound comes from</h2>
+        <p>
+          Some services do not let other apps stream their full songs. For those, Noctorium finds the same song on a
+          service that does, and plays that. Your library, likes and playlists still come from your own account.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'noctorium-account',
+    title: 'Your Noctorium account',
+    summary: 'What the free account adds: listening stats, Jump back in on every device, a profile and friends.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          Noctorium works without an account. A Noctorium account is free and optional, and adds the things that need
+          a place to live between your devices. Make one at{' '}
+          <a href="https://account.noctorium.xyz">account.noctorium.xyz</a>, or in the app under{' '}
+          <Setting>You › Noctorium account</Setting>. You can sign in with an email and password, with Discord or with
+          Telegram.
+        </p>
+        <h2>What it adds</h2>
+        <ul>
+          <li>
+            <b>Listening stats:</b> how many songs you played, how many different ones and for how long, at{' '}
+            <a href="https://stats.noctorium.xyz">stats.noctorium.xyz</a>.
+          </li>
+          <li>
+            <b>Jump back in</b> on Home is the same on every device you are signed in on: your last ten songs.
+          </li>
+          <li>
+            <b>A profile</b> with a username and picture. Other people can follow you; two people who follow each other
+            are friends. Make your profile private, or stop it showing what you play, under{' '}
+            <Setting>You › Your Noctorium profile</Setting>.
+          </li>
+          <li>
+            <b>Connect</b> finds your other devices by your account. See <Link href="/docs/connect">Connect and remote control</Link>.
+          </li>
+          <li>
+            <b>Linked services:</b> Discord and Telegram can show what you are playing, and Last.fm or ListenBrainz can
+            scrobble it.
+          </li>
+        </ul>
+        <h2>Keeping it safe</h2>
+        <p>
+          On the account page you can turn on two-step verification with an authenticator app, with codes from
+          Telegram, or both. Changing your password signs out every other device.
+        </p>
+        <h2>Deleting it</h2>
+        <p>
+          <b>Delete my account</b> on the account page removes the account and everything stored with it, for good.
+          What is kept and why is in the <Link href="/privacy">privacy policy</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'connect',
+    title: 'Connect and remote control',
+    summary: 'Move the music between your devices, or control Noctorium from a browser on the same computer.',
+    group: 'use',
+    body: (
+      <>
+        <h2>Connect</h2>
+        <p>
+          <b>Connect</b> in the sidebar lists every device of yours with Noctorium open on the same network, and what
+          each is playing. Choose one to move the music there, at the same second and with the whole queue, or to
+          control it from where you are.
+        </p>
+        <h2>When a device does not show up</h2>
+        <ul>
+          <li>Both devices are signed in to the same Noctorium account.</li>
+          <li>Both are on the same Wi-Fi or network. Guest networks often keep devices from seeing each other.</li>
+          <li>On Windows, the network is set to Private, or the firewall allows Noctorium.</li>
+          <li>On a phone, Noctorium is allowed to run in the background.</li>
+        </ul>
+        <p>
+          If none of that helps, <b>Add a device by its address</b> on the Connect page finds a device by its IP address
+          and port.
+        </p>
+        <h2>Control from a browser</h2>
+        <p>
+          <Setting>Look › Control from a browser</Setting> opens Noctorium&apos;s player page in a browser on the
+          same computer, behind a key. For scripts, a Stream Deck and the like,{' '}
+          <Setting>This device › Remote control</Setting> has an HTTP API at <code>http://localhost:6932</code>, off
+          until you switch it on. Both listen only on this computer, never on your network or the internet.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'listen-together',
+    title: 'Listen Together',
+    summary: 'Hear the same song at the same moment as your friends, or let a party add songs from their phones.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          <a href="https://listen.noctorium.xyz">Listen Together</a> plays the same track at the same moment for
+          everyone in a room. Start a room and share its link; whoever opens it hears what you hear.
+        </p>
+        <h2>Party queue</h2>
+        <p>
+          A party queue shows a QR code. Guests scan it with their phone and add songs to the queue, with no app and no
+          account.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'look',
+    title: 'Making it yours',
+    summary: 'Themes, colours, type, the player bar, Now playing and the app icon.',
+    group: 'use',
+    body: (
+      <>
+        <p>Everything about how Noctorium looks is under <Setting>Look</Setting> in Settings.</p>
+        <ul>
+          <li><Setting>Look › Theme and colours</Setting>: themes, your own accent colour, and day and night themes that switch on their own.</li>
+          <li><Setting>Look › Typeface and text</Setting>: the font and the size of the text.</li>
+          <li><Setting>Look › Player bar</Setting>: which buttons it has and how the volume looks, or a premade bar.</li>
+          <li><Setting>Look › Now playing</Setting>: the layout, lyrics and the visualiser.</li>
+          <li><Setting>Look › Home and browsing</Setting>: what Home shows, card sizes, density and the sidebar.</li>
+        </ul>
+        <h2>Sharing a theme</h2>
+        <p>
+          A theme of your own colours can be copied as a short code starting with <code>NOCT1-</code>. Paste
+          someone&apos;s code to get their theme. The same codes work in every Noctorium app.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'front-ends',
+    title: 'Front ends and the overlay',
+    summary: 'Use Noctorium through another window (Electron, Tauri, WinUI, GTK or Rust), and the in-game overlay.',
+    group: 'use',
+    body: (
+      <>
+        <h2>Front ends</h2>
+        <p>
+          A front end is a different window for Noctorium: the same music, queue and settings, drawn another way.
+          Noctorium keeps playing; the front end shows it and controls it. Pick one under{' '}
+          <Setting>Look › Front end</Setting>, download it there, and open it.
+        </p>
+        <ul>
+          <li><b>Electron</b> and <b>Tauri</b>: Windows, macOS and Linux.</li>
+          <li><b>WinUI</b>: native Windows 11.</li>
+          <li><b>GTK</b>: native Linux (GNOME).</li>
+          <li><b>Rust</b>: a light window drawn with egui, on Windows, macOS and Linux.</li>
+        </ul>
+        <p>
+          <b>Open with Noctorium</b> on the same page makes a front end open in place of Noctorium&apos;s own window
+          every time. When you close it, Noctorium stays in the tray if <Setting>This device › Startup and tray</Setting>{' '}
+          says so, and quits otherwise.
+        </p>
+        <h2>Noctorium Overlay</h2>
+        <p>
+          The overlay shows what is playing on top of your other windows and games. <b>Alt+Shift+N</b> brings up its
+          controls, and <b>Alt+Shift+O</b> opens a full-screen layer with the player, queue, search, lyrics and your
+          library; press it again, or Esc, to go back to your game. Change both under{' '}
+          <Setting>Look › Noctorium Overlay</Setting>.
+        </p>
+        <p>
+          The overlay is a window on top, never anything put inside a game, so anti-cheat is not touched. It works over
+          games in windowed or borderless mode; exclusive full screen hides it.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'offline',
+    title: 'Offline and saving music',
+    summary: 'Keep songs for when there is no connection, and where they are saved.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          <b>Downloads</b> in the sidebar keeps songs, albums and playlists for listening offline. Where they are saved,
+          is under <Setting>This device › Saving music</Setting>. Saved songs are MP3s, tagged with their cover.
+        </p>
+        <h2>Song cache</h2>
+        <p>
+          While a song plays, Noctorium loads the whole of it, and the next song ahead, so a short drop in the
+          connection does not stop the music and skipping is instant. Songs can also be kept as they play, to play
+          again at once and offline: <Setting>Listening › Engine and song cache</Setting>.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'song-find',
+    title: 'Song Find',
+    summary: 'Find out what song is playing around you, or in a video, and play it in Noctorium.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          Song Find is a separate small app, on the download page, that listens to a song playing around you, or to
+          your computer&apos;s own sound, and tells you what it is, so you can play it in Noctorium.
+        </p>
+        <p>
+          A TikTok link works too: paste it in Noctorium&apos;s <b>Paste link</b> and it finds the song the video uses.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'troubleshooting',
+    title: 'Troubleshooting',
+    summary: 'No sound, a song that will not play, a front end that will not open, and how to report a bug.',
+    group: 'use',
+    body: (
+      <>
+        <h2>A song will not play, or stops part way</h2>
+        <p>
+          Services change how they stream now and then, and Noctorium ships a fix, usually within a day: let it
+          update, under <Setting>About › Updates</Setting>. You can also try the other engine under{' '}
+          <Setting>Listening › Engine and song cache</Setting>: the original or the Noctorium engine.
+        </p>
+        <h2>No sound</h2>
+        <ul>
+          <li>Check the volume in Noctorium and your computer&apos;s sound output.</li>
+          <li>
+            Try the other player under <Setting>Listening › Engine and song cache</Setting>: mpv, or Noctorium&apos;s
+            own.
+          </li>
+        </ul>
+        <h2>A front end says it is not downloaded</h2>
+        <p>
+          Each front end is made for one version of Noctorium. After Noctorium updates, download the front end again
+          under <Setting>Look › Front end</Setting>.
+        </p>
+        <h2>A device is missing from Connect</h2>
+        <p>See <Link href="/docs/connect">Connect and remote control</Link>.</p>
+        <h2>Reporting a bug</h2>
+        <p>
+          Tell us on <a href="https://discord.gg/TfePG6mzhM">Discord</a>, with what you did just before.{' '}
+          <Setting>About › Diagnostics</Setting> checks that yt-dlp, mpv and storage are working; include what it says.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'build-a-front-end',
+    title: 'Build a front end',
+    summary: 'Draw your own window for Noctorium over its local connection.',
+    group: 'build',
+    body: (
+      <>
+        <p>
+          Every front end talks to Noctorium the same way: a WebSocket on this computer that sends what Noctorium shows
+          (the player, the queue, Home, your library, the look and the settings) and takes commands back. Noctorium
+          only listens on <code>127.0.0.1</code>, with a key, so nothing on your network can reach it.
+        </p>
+        <h2>Where to start</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/Noctorium/noctorium-frontends">noctorium-frontends</a> holds every front end,
+            and <code>client/</code>, a Rust crate that connects, reconnects and keeps the state for you.
+          </li>
+          <li>
+            <code>WIRE.md</code> in Noctorium-Base is the contract: every part and every command, with an example of
+            each. Its fixtures are real messages to test a parser against.
+          </li>
+          <li>
+            <code>client/reference/</code> has pictures of each of Noctorium&apos;s pages, for matching the layout.
+          </li>
+        </ul>
+        <h2>Shipping one</h2>
+        <p>
+          The built front ends are published per Noctorium version in{' '}
+          <a href="https://github.com/Noctorium/noctorium-frontend-builds/releases">noctorium-frontend-builds</a>,
+          which is where <Setting>Look › Front end</Setting> downloads them from. Ideas and questions go on{' '}
+          <a href="https://discord.gg/TfePG6mzhM">Discord</a>.
+        </p>
+      </>
+    ),
+  },
+];
+
+export function docBySlug(slug: string): DocPage | undefined {
+  return DOCS.find((d) => d.slug === slug);
+}
