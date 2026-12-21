@@ -81,6 +81,15 @@ export const DOCS: DocPage[] = [
           Search looks across the services at once, and the filters above the results narrow it to one. You can also
           paste a link from any of them, or from TikTok, with <b>Paste link</b> in the sidebar.
         </p>
+        <h2>Opening links on Android</h2>
+        <p>
+          On an Android phone, a song, album or playlist link from YouTube, YouTube Music, SoundCloud, Spotify,
+          Bandcamp, Deezer, Tidal or Apple Music can open straight in Noctorium and play, from a chat, a browser or
+          anywhere else. Android only allows it once you say so: <Setting>This phone › On this phone › Open
+          music links in Noctorium</Setting> takes you to the phone&apos;s <b>Open by default</b> page, where you turn on the links.
+          Noctorium Lite does the same for YouTube, YouTube Music and SoundCloud links. On an iPhone, paste the link
+          into Search instead.
+        </p>
         <h2>Where the sound comes from</h2>
         <p>
           Some services do not let other apps stream their full songs. For those, Noctorium finds the same song on a
