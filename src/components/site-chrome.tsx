@@ -99,7 +99,7 @@ export function SiteFooter({ classic = false }: { classic?: boolean }) {
   return (
     <footer className="mt-auto flex flex-col items-center gap-2 border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
       <p>
-        Noctorium plays from YouTube Music, SoundCloud, Bandcamp, Spotify, VK Music, Apple Music, Deezer and Tidal
+        Noctorium plays from YouTube Music, SoundCloud, Bandcamp, Spotify, Apple Music, Deezer and Tidal
         using your own accounts. It is not affiliated with any of them.
       </p>
       <p>

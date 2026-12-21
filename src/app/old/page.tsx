@@ -24,7 +24,6 @@ import {
   Github,
   Heart,
   Keyboard,
-  Library,
   Lock,
   Music4,
   MicVocal,
@@ -84,7 +83,7 @@ export default async function Home() {
           className="mt-5 max-w-xl animate-rise text-pretty text-lg text-muted-foreground"
           style={{ animationDelay: '120ms' }}
         >
-          YouTube Music, SoundCloud, Bandcamp, Spotify, VK Music, Apple Music, Deezer and Tidal, in one library, on
+          YouTube Music, SoundCloud, Bandcamp, Spotify, Apple Music, Deezer and Tidal, in one library, on
           your desktop, your phone, in a terminal or right in your browser. Your own accounts — your likes and
           playlists are written to them, not kept in a copy here.
         </p>
@@ -135,7 +134,7 @@ export default async function Home() {
         <Feature
           icon={<Heart className="size-5" />}
           title="Your real accounts"
-          body="Liking a song likes it on YouTube Music, SoundCloud or Spotify, or adds it to My music on VK, and the playlists you make, rename, reorder or make public or private — unlisted too, on YouTube Music — live on the service, changed from the computer or the phone alike. Open it tomorrow on any other device and it is all there, because it was never only here."
+          body="Liking a song likes it on YouTube Music, SoundCloud or Spotify, and the playlists you make, rename, reorder or make public or private — unlisted too, on YouTube Music — live on the service, changed from the computer or the phone alike. Open it tomorrow on any other device and it is all there, because it was never only here."
         />
         <Feature
           icon={<AudioLines className="size-5" />}
@@ -151,11 +150,6 @@ export default async function Home() {
           icon={<Disc3 className="size-5" />}
           title="Bandcamp, with nothing to sign in to"
           body="Search it, open its albums and artists, and get its best-sellers and new releases on Home, in the genres you pick. Give your Bandcamp name and your collection is in the library. Songs are bought there, not downloaded."
-        />
-        <Feature
-          icon={<Library className="size-5" />}
-          title="VK Music"
-          body="Sign in on VK's own page: My music, your playlists, search and VK's suggestions. VK offers its music to no other app, so this uses your session the way its web player does — its terms do not allow that, and many songs do not play outside Russia."
         />
         <Feature
           icon={<Music4 className="size-5" />}
@@ -180,7 +174,7 @@ export default async function Home() {
         <Feature
           icon={<ListPlus className="size-5" />}
           title="Up next, from the same service"
-          body="When the queue runs out, it carries on from the last song's own service: YouTube Music's radio, SoundCloud's related tracks, more from a Bandcamp artist, VK's suggestions, Spotify's own autoplay. See them coming, keep or drop any, switch autoplay on or off from the queue itself, and find the queue where you left it next time. A song picked on Home or from a search starts autoplay from it, and one button clears the queue down to the song playing."
+          body="When the queue runs out, it carries on from the last song's own service: YouTube Music's radio, SoundCloud's related tracks, more from a Bandcamp artist, Spotify's own autoplay. See them coming, keep or drop any, switch autoplay on or off from the queue itself, and find the queue where you left it next time. A song picked on Home or from a search starts autoplay from it, and one button clears the queue down to the song playing."
         />
         <Feature
           icon={<MicVocal className="size-5" />}
@@ -190,7 +184,7 @@ export default async function Home() {
         <Feature
           icon={<Lock className="size-5" />}
           title="Signing in, on their page"
-          body="Your password goes to the service's own page — Google's, SoundCloud's, Spotify's, VK's, Apple's or Tidal's — never to a form of ours. Only the session is kept, on your device. Or sign the desktop in by scanning a code with your phone."
+          body="Your password goes to the service's own page — Google's, SoundCloud's, Spotify's, Apple's or Tidal's — never to a form of ours. Only the session is kept, on your device. Or sign the desktop in by scanning a code with your phone."
         />
         <Feature
           icon={<Palette className="size-5" />}
@@ -225,7 +219,7 @@ export default async function Home() {
         <Feature
           icon={<Keyboard className="size-5" />}
           title="Ctrl+F, and keys of your own"
-          body="On the desktop, a quick search over everything: type !ytm, !sc, !sp, !bc, !vk, !am, !dz or !td to search one service. Every shortcut can be changed, and global ones work from any program, Noctorium in the tray."
+          body="On the desktop, a quick search over everything: type !ytm, !sc, !sp, !bc, !am, !dz or !td to search one service. Every shortcut can be changed, and global ones work from any program, Noctorium in the tray."
         />
         <Feature
           icon={<Volume2 className="size-5" />}

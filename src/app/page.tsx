@@ -11,7 +11,7 @@ import { NOTES_PAGE, PLAYER, recentReleases, RELEASES_PAGE, TELEGRAM } from '@/l
 
 const services = [
   'YouTube Music', 'SoundCloud', 'Bandcamp', 'Spotify',
-  'VK Music', 'Apple Music', 'Deezer', 'Tidal',
+  'Apple Music', 'Deezer', 'Tidal',
 ];
 
 const highlights = [

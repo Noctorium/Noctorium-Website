@@ -67,7 +67,7 @@ export const DOCS: DocPage[] = [
     body: (
       <>
         <p>
-          Noctorium plays from YouTube Music, SoundCloud, Bandcamp, Spotify, VK Music, Deezer, Tidal and Apple Music.
+          Noctorium plays from YouTube Music, SoundCloud, Bandcamp, Spotify, Deezer, Tidal and Apple Music.
           It is not made by, or affiliated with, any of them. You use your own accounts, and they stay between your
           device and the service.
         </p>
