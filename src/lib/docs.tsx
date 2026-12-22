@@ -53,7 +53,8 @@ export const DOCS: DocPage[] = [
         </p>
         <h2>Updates</h2>
         <p>
-          The desktop apps and the Android apps tell you when a new version is out and update themselves. How it checks
+          The desktop apps and the Android apps look for a new version when you open them and every six hours, tell you
+          when one is out, and update themselves when you say so. The switch for it
           is under <Setting>About › Updates</Setting>.
         </p>
       </>
