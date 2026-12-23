@@ -248,6 +248,10 @@ export const DOCS: DocPage[] = [
           every time. When you close it, Noctorium stays in the tray if <Setting>This device › Startup and tray</Setting>{' '}
           says so, and quits otherwise.
         </p>
+        <p>
+          A front end you have downloaded keeps itself up to date, and so does the overlay. An update waits until you
+          close it, and <b>Keep front ends up to date</b> on the same page switches that off.
+        </p>
         <h2>Noctorium Overlay</h2>
         <p>
           The overlay shows what is playing on top of your other windows and games. <b>Alt+Shift+N</b> brings up its
@@ -258,6 +262,45 @@ export const DOCS: DocPage[] = [
         <p>
           The overlay is a window on top, never anything put inside a game, so anti-cheat is not touched. It works over
           games in windowed or borderless mode; exclusive full screen hides it.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'terminal',
+    title: 'Noctorium in the terminal',
+    summary: 'The whole player in a terminal: install it, the keys, sharp covers and the settings worth knowing.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          Noctorium CLI is the same player in a terminal: every service, your library, lyrics, the queue and the
+          themes. The one-line installer on the <Link href="/download">download page</Link> offers it. Then run{' '}
+          <code>noctorium</code>.
+        </p>
+        <h2>Finding your way</h2>
+        <ul>
+          <li><code>1</code> to <code>8</code> go to the pages, <code>/</code> searches, <code>Enter</code> plays.</li>
+          <li><code>Space</code> pauses, <code>n</code> and <code>p</code> skip, <code>+</code> and <code>-</code> set the volume, <code>m</code> mutes.</li>
+          <li><code>?</code> lists every key. <Setting>Settings › Keys</Setting> changes them. The mouse works too.</li>
+        </ul>
+        <h2>Covers</h2>
+        <p>
+          In a terminal that can show pictures, covers are real pictures: Windows Terminal 1.22 and newer, kitty,
+          Ghostty, WezTerm, iTerm2, foot and others. Noctorium asks the terminal, so there is nothing to set up. Songs
+          in a list then have a small cover too.
+        </p>
+        <p>
+          Everywhere else, and inside tmux, covers are drawn in blocks, four pixels to a character. <b>Covers</b> in
+          Settings changes how they are drawn or hides them, and <b>Covers in lists</b> turns the small ones off.
+        </p>
+        <h2>Without opening the player</h2>
+        <pre>{`noctorium play <words or a link>
+noctorium search <words>
+noctorium login --from-desktop
+noctorium help`}</pre>
+        <p>
+          <code>login --from-desktop</code> copies the sign-ins from Noctorium on the same computer.
         </p>
       </>
     ),
@@ -322,8 +365,8 @@ export const DOCS: DocPage[] = [
         </ul>
         <h2>A front end says it is not downloaded</h2>
         <p>
-          Each front end is made for one version of Noctorium. After Noctorium updates, download the front end again
-          under <Setting>Look › Front end</Setting>.
+          In Noctorium 0.75 and older, each front end belonged to one version of Noctorium and had to be downloaded again
+          after every update. Update Noctorium: from 0.76 on, front ends stay and update themselves.
         </p>
         <h2>A device is missing from Connect</h2>
         <p>See <Link href="/docs/connect">Connect and remote control</Link>.</p>
@@ -363,9 +406,11 @@ export const DOCS: DocPage[] = [
         </ul>
         <h2>Shipping one</h2>
         <p>
-          The built front ends are published per Noctorium version in{' '}
-          <a href="https://github.com/Noctorium/noctorium-frontend-builds/releases">noctorium-frontend-builds</a>,
-          which is where <Setting>Look › Front end</Setting> downloads them from. Ideas and questions go on{' '}
+          Front ends have versions of their own, published in{' '}
+          <a href="https://github.com/Noctorium/noctorium-frontends/releases">noctorium-frontends</a>, which is where{' '}
+          <Setting>Look › Front end</Setting> downloads them from. Each release says which number of the wire it speaks,
+          with a file named <code>wire-1</code>, and Noctorium takes the newest one with its own number. The number only
+          goes up when something older would break; <code>WIRE.md</code> says when. Ideas and questions go on{' '}
           <a href="https://discord.gg/TfePG6mzhM">Discord</a>.
         </p>
       </>
