@@ -193,6 +193,15 @@ export const DOCS: DocPage[] = [
           <a href="https://listen.noctorium.xyz">Listen Together</a> plays the same track at the same moment for
           everyone in a room. Start a room and share its link; whoever opens it hears what you hear.
         </p>
+        <ul>
+          <li><b>PC</b>: <Setting>Together</Setting> in the sidebar.</li>
+          <li><b>Phone</b>: your picture on Home, then <Setting>Listen together</Setting>. It is on the Connect tab too.</li>
+          <li><b>Front ends and the browser</b>: <Setting>Listen together</Setting> in the sidebar.</li>
+        </ul>
+        <p>
+          Rooms need a <a href="https://account.noctorium.xyz">Noctorium account</a>. To join one, paste its code or its
+          link. Whoever started the room chooses if everyone can play, pause and skip.
+        </p>
         <h2>Party queue</h2>
         <p>
           A party queue shows a QR code. Guests scan it with their phone and add songs to the queue, with no app and no
