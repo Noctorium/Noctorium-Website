@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <DocLayout title="Privacy policy" current="privacy">
-      <p className="lead">Last updated 21 December 2026.</p>
+      <p className="lead">Last updated 25 December 2026.</p>
       <p>
         This page covers the <b>Noctorium account</b> (account.noctorium.xyz) and the services built on it: listening
         stats, profiles, Connect, and the Discord, Telegram, Last.fm and ListenBrainz links. Noctorium is a free,
@@ -34,6 +34,16 @@ export default function Privacy() {
         <a href="https://music.noctorium.xyz">web player</a> search through music.noctorium.xyz, which keeps nothing
         but the hosting&apos;s ordinary request logs (see below). Your library, likes and settings in the apps stay on
         your device.
+      </p>
+      <p>
+        If you switch on <b>Latin letters</b> for lyrics, the lines of a song in another script are sent to
+        music.noctorium.xyz to be written out, without your account or the song&apos;s name. They are not kept or logged
+        there; your device keeps the answer.
+      </p>
+      <p>
+        If an app crashes, it writes what went wrong to a file on your device. It is never sent by itself: you can read
+        it and choose to post it on GitHub, where everybody can see it. It holds the error, the app&apos;s version, your
+        system and the page that was open, and no song names, addresses or sign-ins.
       </p>
 
       <h2>What the account keeps</h2>
@@ -68,6 +78,20 @@ export default function Privacy() {
           <tr>
             <td>Who you follow and who follows you; whether your profile is private; whether it shows your listening</td>
             <td>Profiles and friends.</td>
+          </tr>
+          <tr>
+            <td>
+              Whether your friends see what you play now, and, only while that is on, the code of the Listen Together
+              room you are in
+            </td>
+            <td>The Friends row on their Home. Off until you switch it on.</td>
+          </tr>
+          <tr>
+            <td>
+              Your app settings, if you switch on &ldquo;Keep my settings the same everywhere&rdquo;: themes, looks,
+              shortcuts, lyrics, sound and playback
+            </td>
+            <td>To give your other devices the same ones. Never sign-ins, folders or device names.</td>
           </tr>
           <tr>
             <td>Your Discord or Telegram account id and name, if you sign in with them</td>
@@ -117,6 +141,11 @@ export default function Privacy() {
           You can stop your profile showing your listening at all under <b>Your Noctorium profile</b> in the app, or on
           the account page.
         </li>
+        <li>
+          <b>Your friends</b> see what you play now, and can join your Listen Together room, only if you switch on{' '}
+          <b>Show friends what I&apos;m playing</b>. Nobody else is ever given the room&apos;s code. Switching it off
+          removes it at once.
+        </li>
         <li>Your email address, stats and linked services are never shown to anybody else.</li>
         <li>
           <b>Connect</b> gives your devices a key, worked out from your account, to find each other on your own
@@ -149,8 +178,9 @@ export default function Privacy() {
       <h2>How long it is kept, and deleting it</h2>
       <p>
         Everything is kept while you have the account. <b>Delete my account</b> on the account page deletes the account
-        and everything above at once, for good: your plays, stats, profile, picture, follows and linked services. Unlinking a
-        service deletes what was kept for it. Copies may remain in the database&apos;s backups for a short time until
+        and everything above at once, for good: your plays, stats, profile, picture, follows, settings and linked services. Unlinking a
+        service deletes what was kept for it, and <b>Delete them from my account</b> under Backup and sync in the app
+        deletes the settings alone. Copies may remain in the database&apos;s backups for a short time until
         they roll over.
       </p>
 

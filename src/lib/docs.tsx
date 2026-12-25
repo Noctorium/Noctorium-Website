@@ -128,6 +128,15 @@ export const DOCS: DocPage[] = [
             <Setting>You › Your Noctorium profile</Setting>.
           </li>
           <li>
+            <b>Friends on Home:</b> see what your friends are playing, play it too, or join their Listen Together room.
+            It shows only friends who switched on <b>Show friends what I&apos;m playing</b> under{' '}
+            <Setting>You › Your Noctorium profile</Setting>; it is off until you do.
+          </li>
+          <li>
+            <b>The same settings everywhere:</b> switch it on under <Setting>You › Backup and sync</Setting> on each
+            device. Themes, player bars, shortcuts, lyrics, sound and playback follow you; sign-ins and folders never do.
+          </li>
+          <li>
             <b>Connect</b> finds your other devices by your account. See <Link href="/docs/connect">Connect and remote control</Link>.
           </li>
           <li>
@@ -135,6 +144,11 @@ export const DOCS: DocPage[] = [
             scrobble it.
           </li>
         </ul>
+        <h2>Backup without an account</h2>
+        <p>
+          <Setting>You › Backup and sync</Setting> also saves your settings to a file and restores them from one. It says
+          what will change first, and you can undo it. The file holds no passwords or sign-ins.
+        </p>
         <h2>Keeping it safe</h2>
         <p>
           On the account page you can turn on two-step verification with an authenticator app, with codes from
@@ -220,11 +234,16 @@ export const DOCS: DocPage[] = [
         <p>Everything about how Noctorium looks is under <Setting>Look</Setting> in Settings.</p>
         <ul>
           <li><Setting>Look › Theme and colours</Setting>: themes, your own accent colour, and day and night themes that switch on their own.</li>
-          <li><Setting>Look › Typeface and text</Setting>: the font and the size of the text.</li>
+          <li><Setting>Look › Typeface and text</Setting>: the language (English or Russian), the font and the size of the text.</li>
           <li><Setting>Look › Player bar</Setting>: which buttons it has and how the volume looks, or a premade bar.</li>
           <li><Setting>Look › Now playing</Setting>: the layout, lyrics and the visualiser.</li>
           <li><Setting>Look › Home and browsing</Setting>: what Home shows, card sizes, density and the sidebar.</li>
         </ul>
+        <h2>Lyrics you cannot read</h2>
+        <p>
+          When lyrics are in Japanese, Korean, Chinese, Russian, Greek or another script, press <b>Latin letters</b> above
+          them to see how each line is said. It is not a translation, and a Japanese reading can be wrong now and then.
+        </p>
         <h2>Sharing a theme</h2>
         <p>
           A theme of your own colours can be copied as a short code starting with <code>NOCT1-</code>. Paste
@@ -383,6 +402,10 @@ noctorium help`}</pre>
         <p>
           Tell us on <a href="https://discord.gg/TfePG6mzhM">Discord</a>, with what you did just before.{' '}
           <Setting>About › Diagnostics</Setting> checks that yt-dlp, mpv and storage are working; include what it says.
+        </p>
+        <p>
+          If Noctorium closed by itself, it says so at the next start and offers <b>Report</b>, which opens a filled-in
+          page on GitHub for you to read and send. Nothing is sent by itself.
         </p>
       </>
     ),
