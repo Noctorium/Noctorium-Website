@@ -75,8 +75,13 @@ export const DOCS: DocPage[] = [
             Vega OS cannot install apps from outside Amazon&apos;s store.
           </li>
           <li>
-            <b>Samsung, LG, Roku and Apple TV:</b> no. Plug in an Android TV or Google TV stick, or play from another
-            device.
+            <b>Samsung, 2020 and newer:</b> yes, with an app of its own that takes a computer to install. See{' '}
+            <Link href="/docs/samsung-tv">Install on a Samsung TV</Link>.
+          </li>
+          <li>
+            <b>LG, Roku and Apple TV:</b> there is no app. If the TV has a web browser, try{' '}
+            <a href="https://music.noctorium.xyz/tv">music.noctorium.xyz/tv</a> in it. Otherwise plug in an Android TV or
+            Google TV stick, or play from another device.
           </li>
         </ul>
         <h2>Install it</h2>
@@ -138,6 +143,96 @@ export const DOCS: DocPage[] = [
             <b>A warning that the app or its maker is unknown:</b> TVs show it for apps from outside their store. Go on only
             if the file came from <code>noctorium.xyz/tv</code>.
           </li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: 'samsung-tv',
+    title: 'Install on a Samsung TV',
+    summary: 'Sign the Noctorium app for your own Samsung TV and put it there from a computer.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          <b>Nobody has tried this on a real Samsung TV yet.</b> The app was tested in the same browser version a 2020
+          Samsung TV has. If you try it, please <a href="https://github.com/Noctorium/noctorium-tv-samsung/issues">tell us
+          how it went</a>, with your TV&apos;s model.
+        </p>
+        <h2>First, the quick way</h2>
+        <p>
+          Open the TV&apos;s own <b>Internet</b> app and go to <a href="https://music.noctorium.xyz/tv">music.noctorium.xyz/tv</a>.
+          That is the same Noctorium, with nothing to install. The app adds an icon among your apps and the remote&apos;s
+          play and skip buttons.
+        </p>
+        <h2>What you need for the app</h2>
+        <ul>
+          <li>A Samsung TV from 2020 or newer, with its latest update.</li>
+          <li>A computer on the same network, and about half an hour.</li>
+          <li>A free Samsung account. Samsung makes everybody sign an app for their own TV, so we cannot do it for you.</li>
+        </ul>
+        <h2>1. Switch on Developer Mode on the TV</h2>
+        <ol>
+          <li>Open <b>Apps</b>, and in it <b>App Settings</b>.</li>
+          <li>Type <b>12345</b> with the remote or the on-screen numbers. A small window opens.</li>
+          <li>Switch <b>Developer mode</b> on, type your computer&apos;s IP address, and choose <b>OK</b>.</li>
+          <li>Restart the TV.</li>
+        </ol>
+        <h2>2. Get Samsung&apos;s tools on the computer</h2>
+        <ol>
+          <li>
+            Install <a href="https://developer.samsung.com/smarttv/develop/tools/tizen-studio.html">Tizen Studio</a>.
+          </li>
+          <li>In its <b>Package Manager</b>, add <b>Web CLI</b> and the <b>Samsung Certificate Extension</b>.</li>
+          <li>
+            Open <b>Tools › Device Manager</b>, then <b>Remote Device Manager</b> and <b>+</b>. Type the TV&apos;s IP address,
+            choose <b>Add</b>, and switch its <b>Connection</b> on.
+          </li>
+        </ol>
+        <h2>3. Make your certificate</h2>
+        <ol>
+          <li>Open <b>Tools › Certificate Manager</b>, press <b>+</b>, and choose <b>Samsung</b>, then <b>TV</b>.</li>
+          <li>Name the profile <code>MyTV</code>.</li>
+          <li>Create a new author certificate, and sign in with your Samsung account when it asks.</li>
+          <li>Create a new distributor certificate. Press <b>+</b> next to your TV to fill in its ID (DUID), then <b>Finish</b>.</li>
+          <li>Back in Device Manager, right-click the TV and choose <b>Permit to install applications</b>.</li>
+        </ol>
+        <p>Keep a copy of the certificate: a later version only installs over this one with the same certificate.</p>
+        <h2>4. Sign Noctorium and install it</h2>
+        <ol>
+          <li>
+            Download the <code>.wgt</code> file from{' '}
+            <a href="https://github.com/Noctorium/noctorium-tv-samsung/releases/latest">the newest release</a>. It is a zip
+            file: rename it to end in <code>.zip</code> and unpack it into a folder called <code>noctorium</code>.
+          </li>
+          <li>
+            In a terminal beside that folder, sign it. The <code>tizen</code> command is in Tizen Studio&apos;s{' '}
+            <code>tools/ide/bin</code> folder.
+            <pre>tizen package -t wgt -s MyTV -- noctorium</pre>
+          </li>
+          <li>
+            See what your TV is called, and install the app there with that name:
+            <pre>{'sdb devices\ntizen install -t YOUR-TV --name Noctorium.wgt -- noctorium'}</pre>
+          </li>
+        </ol>
+        <p>Noctorium is now among the TV&apos;s apps. You can switch Developer Mode off again.</p>
+        <h2>Using it</h2>
+        <p>
+          Move with the arrows, press OK to choose and Back to go back. To sign in to your Noctorium account, open{' '}
+          <b>Settings</b> and choose <b>Sign in with your phone</b>: scan the code and check that both screens show the same
+          letters. New versions of Noctorium come by themselves, without installing again.
+        </p>
+        <h2>What it cannot do</h2>
+        <ul>
+          <li>It plays YouTube Music, YouTube and SoundCloud. The other services, radio and downloads are not in it.</li>
+          <li>YouTube&apos;s own picture stays on the screen, and YouTube may show ads. Some songs may not play outside YouTube.</li>
+        </ul>
+        <h2>If something goes wrong</h2>
+        <ul>
+          <li><b>The TV refuses the app:</b> the certificate is usually why. Make sure it has this TV&apos;s DUID in it.</li>
+          <li><b>The computer cannot find the TV:</b> check the IP address you typed in Developer Mode is still your computer&apos;s.</li>
+          <li><b>&quot;Noctorium could not be reached&quot;:</b> the TV is offline. Press OK to try again.</li>
+          <li><b>It stops opening one day:</b> Samsung&apos;s certificate may have run out. Make a new one and install again.</li>
         </ul>
       </>
     ),
