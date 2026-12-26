@@ -37,7 +37,7 @@ export const DOCS: DocPage[] = [
         <pre>curl -fsSL https://noctorium.xyz/install | sh</pre>
         <p>
           Android phones, Android TV and Android Auto install from the APK on the download page, and can stay up to date
-          through Obtainium. The iPhone and iPad app is not on the App Store: install the .ipa with AltStore or
+          through Obtainium. On a TV, follow <Link href="/docs/tv">Install on your TV</Link>. The iPhone and iPad app is not on the App Store: install the .ipa with AltStore or
           SideStore. Or skip installing and use the <a href="https://music.noctorium.xyz">web player</a>.
         </p>
         <h2>The first start</h2>
@@ -57,6 +57,88 @@ export const DOCS: DocPage[] = [
           when one is out, and update themselves when you say so. The switch for it
           is under <Setting>About › Updates</Setting>.
         </p>
+      </>
+    ),
+  },
+  {
+    slug: 'tv',
+    title: 'Install on your TV',
+    summary: 'Put Noctorium on Android TV or Google TV with just the remote, then sign in and play.',
+    group: 'use',
+    body: (
+      <>
+        <h2>Will it work on my TV?</h2>
+        <ul>
+          <li><b>Android TV and Google TV:</b> yes, with Android 8 or newer. That covers TVs, sticks and boxes.</li>
+          <li>
+            <b>Fire TV:</b> it may work on models with Fire OS 7 or newer, but we have not tested it. Newer sticks with
+            Vega OS cannot install apps from outside Amazon&apos;s store.
+          </li>
+          <li>
+            <b>Samsung, LG, Roku and Apple TV:</b> no. Plug in an Android TV or Google TV stick, or play from another
+            device.
+          </li>
+        </ul>
+        <h2>Install it</h2>
+        <p>
+          Noctorium is not in the TV&apos;s app store, so a free app called Downloader fetches it. You only do this once.
+        </p>
+        <ol>
+          <li>On the TV, open the Play Store and install <b>Downloader by AFTVnews</b>.</li>
+          <li>Open Downloader. If it asks to use your files, allow it: that is where it saves the download.</li>
+          <li>
+            In the address box, type this and press <b>Go</b>:
+            <pre>noctorium.xyz/tv</pre>
+            It always gives you the newest Noctorium for TV.
+          </li>
+          <li>
+            When the download is done, the TV says it may not install apps from Downloader. Choose <b>Settings</b>, switch
+            Downloader on, and press Back.
+          </li>
+          <li>Choose <b>Install</b>, then <b>Open</b>. If the question is gone, open the file again from Downloader&apos;s <b>Files</b>.</li>
+        </ol>
+        <p>
+          Noctorium is now among your TV&apos;s apps. You can delete the downloaded file, and switch Downloader off again in
+          the same place.
+        </p>
+        <h2>If the TV does not offer that switch</h2>
+        <p>
+          Look for <b>Install unknown apps</b> or <b>Unknown sources</b> in the TV&apos;s settings. The name and the place
+          differ by brand: try <b>Apps › Security &amp; restrictions</b> first. If it is under <b>Developer options</b>, open
+          the TV&apos;s <b>About</b> page and press OK on the build number seven times to make those appear.
+        </p>
+        <h2>Sign in</h2>
+        <p>
+          Search and radio work without signing in. To sign in, choose <b>Settings</b> in Noctorium&apos;s list on the left,
+          then <b>Open sign-in and settings</b>. It works with the remote.
+        </p>
+        <p>
+          For your Noctorium account there is no password to type on the TV: choose <b>Sign in with Discord or
+          Telegram</b>, and the TV shows a code and an address. Open that address on your phone and type the code.
+        </p>
+        <h2>Play from your phone</h2>
+        <p>
+          With the same Noctorium account and the same network on both, the TV shows up under <b>Connect</b> on your phone or
+          computer. Choose it to play there. See <Link href="/docs/connect">Connect and remote control</Link>.
+        </p>
+        <h2>Updates</h2>
+        <p>
+          Noctorium tells you when a new version is out and installs it when you say so. The first time, the TV asks you to
+          let Noctorium install apps, the same way it asked for Downloader.
+        </p>
+        <h2>If something goes wrong</h2>
+        <ul>
+          <li>
+            <b>Downloader cannot find the page:</b> check the spelling, and that the TV is online.
+          </li>
+          <li>
+            <b>&quot;App not installed&quot;:</b> free up some space, and check that the TV has Android 8 or newer.
+          </li>
+          <li>
+            <b>A warning that the app or its maker is unknown:</b> TVs show it for apps from outside their store. Go on only
+            if the file came from <code>noctorium.xyz/tv</code>.
+          </li>
+        </ul>
       </>
     ),
   },
