@@ -62,6 +62,8 @@ export type Release = {
   cli: {
     windows?: Download;
     linux?: Download;
+    /** For a Raspberry Pi and the like. Missing before 0.80.0. */
+    linuxArm?: Download;
     macArm?: Download;
     macIntel?: Download;
   };
@@ -186,6 +188,21 @@ function readableSize(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1_000))} KB`;
 }
 
+/** Noctorium TV OS, which has releases of its own: the file for a PC, and the one for a Raspberry Pi. */
+export async function tvOsRelease(): Promise<{ pc?: Download; pi?: Download }> {
+  try {
+    const reply = await fetch('https://api.github.com/repos/Noctorium/noctorium-tv-os/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'noctorium-website' },
+      next: { revalidate: 900 },
+    });
+    if (!reply.ok) return {};
+    const assets = ((await reply.json()) as { assets?: Asset[] }).assets ?? [];
+    return { pc: pick(assets, (n) => n.endsWith('-pc.iso')), pi: pick(assets, (n) => n.endsWith('-pi.img.xz')) };
+  } catch {
+    return {};
+  }
+}
+
 export async function latestRelease(): Promise<Release | null> {
   try {
     const reply = await fetch(RELEASE_API, {
@@ -260,6 +277,7 @@ export async function latestRelease(): Promise<Release | null> {
       cli: {
         windows: pick(assets, (n) => player(n) && n.endsWith('windows-x64.zip')),
         linux: pick(assets, (n) => player(n) && n.endsWith('linux-x64.tar.gz')),
+        linuxArm: pick(assets, (n) => player(n) && n.endsWith('linux-arm64.tar.gz')),
         macArm: pick(assets, (n) => player(n) && n.endsWith('macos-arm64.tar.gz')),
         macIntel: pick(assets, (n) => player(n) && n.endsWith('macos-x64.tar.gz')),
       },

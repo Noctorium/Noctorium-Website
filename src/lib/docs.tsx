@@ -83,6 +83,10 @@ export const DOCS: DocPage[] = [
             <a href="https://music.noctorium.xyz/tv">music.noctorium.xyz/tv</a> in it. Otherwise plug in an Android TV or
             Google TV stick, or play from another device.
           </li>
+          <li>
+            <b>Any TV with a spare PC or a Raspberry Pi:</b> make that into a Noctorium TV box. See{' '}
+            <Link href="/docs/tv-os">Turn a PC or Raspberry Pi into a Noctorium TV</Link>.
+          </li>
         </ul>
         <h2>Install it</h2>
         <p>
@@ -234,6 +238,106 @@ export const DOCS: DocPage[] = [
           <li><b>&quot;Noctorium could not be reached&quot;:</b> the TV is offline. Press OK to try again.</li>
           <li><b>It stops opening one day:</b> Samsung&apos;s certificate may have run out. Make a new one and install again.</li>
         </ul>
+      </>
+    ),
+  },
+  {
+    slug: 'tv-os',
+    title: 'Turn a PC or Raspberry Pi into a Noctorium TV',
+    summary: 'Noctorium TV OS: on a PC, from a USB stick or installed, or on a Raspberry Pi 4 or 5.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          Noctorium TV OS is a small system that starts straight into Noctorium and does nothing else. You use it with the
+          arrow keys, OK and Back, from a keyboard or a USB remote.
+        </p>
+        <p>
+          <b>This is a beta.</b> It has only run in virtual machines so far, not on a real PC. Installing it erases the whole disk
+          you choose, so keep it away from a PC with files you still need. Trying it from the USB stick changes nothing.
+        </p>
+        <h2>What you need</h2>
+        <ul>
+          <li>A 64-bit PC with 2 GB of memory or more. To install, also a disk of 8 GB or more.</li>
+          <li>A USB stick of 2 GB or more. Everything on it is erased.</li>
+          <li>A keyboard or a USB remote. Most PCs cannot hear the TV&apos;s own remote.</li>
+          <li>The internet, by cable or Wi-Fi.</li>
+        </ul>
+        <h2>1. Make the USB stick</h2>
+        <ol>
+          <li>
+            Download the file for a PC from{' '}
+            <a href="https://github.com/Noctorium/noctorium-tv-os/releases/latest">the newest release</a>. Its name ends in{' '}
+            <code>-pc.iso</code>.
+          </li>
+          <li>Install <a href="https://etcher.balena.io">balenaEtcher</a>, on Windows, a Mac or Linux.</li>
+          <li>In Etcher, choose the file, then the USB stick, and press <b>Flash</b>.</li>
+        </ol>
+        <p>When it is done, Windows may offer to format the stick. Say no.</p>
+        <h2>2. Start the PC from it</h2>
+        <ol>
+          <li>Turn the PC off, put the stick in, and turn it on.</li>
+          <li>
+            If it starts as usual, turn it on again while tapping the key for its start menu. That is often F12, F11, F9 or
+            Esc. Then choose the USB stick.
+          </li>
+          <li>You see the Noctorium logo, and then a question about your language.</li>
+        </ol>
+        <p>Secure Boot can stay on.</p>
+        <h2>3. Try it, or install it</h2>
+        <ul>
+          <li>
+            <b>Try it</b> runs everything from the stick. It forgets your sign-in and settings when you turn it off.
+          </li>
+          <li>
+            <b>Install</b> shows the disks in the PC, with their size and what is on them. Choose one, read the warning, and
+            hold OK for three seconds. When it is done, take the stick out and restart.
+          </li>
+        </ul>
+        <h2>On a Raspberry Pi 4 or 5</h2>
+        <p>
+          <b>We have not been able to try this on a real Raspberry Pi yet.</b> If you do, please tell us how it went.
+        </p>
+        <ol>
+          <li>Download the file whose name ends in <code>-pi.img.xz</code>, from the same page.</li>
+          <li>
+            Open <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>, choose your model, then{' '}
+            <b>Use custom</b> and the file, then a microSD card of 8 GB or more. Everything on the card is erased.
+          </li>
+          <li>If Imager offers to change settings, say no. They are for another system.</li>
+          <li>Put the card in and turn the Raspberry Pi on. There is no installer: it asks for your language and Wi-Fi.</li>
+        </ol>
+        <p>
+          Many TVs send their own remote through the HDMI cable. If yours does not work, look for HDMI-CEC in the TV&apos;s
+          settings. Samsung calls it Anynet+, LG Simplink and Sony Bravia Sync.
+        </p>
+        <h2>After that</h2>
+        <ul>
+          <li>
+            <b>Wi-Fi, Bluetooth, sound and screen size</b> are in <b>Settings</b>, under <b>System</b>. If you hear nothing,
+            choose your TV under <b>Sound output</b>.
+          </li>
+          <li><b>Turning it off:</b> also in Settings, under System.</li>
+          <li>
+            <b>Updates</b> come by themselves once a day, for Noctorium and for the system. They start when nothing is
+            playing.
+          </li>
+          <li><b>Your music:</b> sign in to your Noctorium account with your phone, by scanning the code on the screen.</li>
+        </ul>
+        <h2>What it cannot do</h2>
+        <ul>
+          <li>It has no other apps, such as Netflix, and no web browser.</li>
+          <li>It cannot share a disk with Windows. It always takes the whole disk.</li>
+          <li>
+            Nothing on your network can connect to it, which keeps it safe. So it does not show up under Connect on your
+            phone.
+          </li>
+        </ul>
+        <p>
+          If something does not work, please{' '}
+          <a href="https://github.com/Noctorium/noctorium-tv-os/issues">tell us</a> which PC you have. Noctorium TV OS is based
+          on Debian. Noctorium is not part of the Debian project.
+        </p>
       </>
     ),
   },

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { AppWindow, AudioLines, ChartColumn, ChevronDown, Feather, ShieldCheck, SquareTerminal, UserRound } from 'lucide-react';
+import { AppWindow, AudioLines, ChartColumn, ChevronDown, Feather, ShieldCheck, SquareTerminal, Tv, UserRound } from 'lucide-react';
 import { CopyCommand } from '@/components/copy-command';
 import { DownloadPicker, type Platform } from '@/components/download-picker';
 import { ObtainiumButtons } from '@/components/obtainium';
 import { SiteFooter, SiteHeader } from '@/components/site-chrome';
-import { latestRelease, PLAYER, RELEASES_PAGE, type Download, type Release } from '@/lib/release';
+import { latestRelease, PLAYER, RELEASES_PAGE, tvOsRelease, type Download, type Release } from '@/lib/release';
 
 export const metadata: Metadata = {
   title: 'Download Noctorium',
@@ -68,14 +68,14 @@ function platforms(r: Release | null): Platform[] {
     {
       id: 'terminal', label: 'Terminal', action: 'Get the CLI', href: '#cli',
       note: 'The whole player in a terminal — covers, synced lyrics, every theme, by keyboard or mouse. Or install anything with one line: it asks which of Noctorium, the CLI, Stats and Song Find you want.',
-      files: present([['CLI for Windows', r?.cli.windows], ['CLI for Linux', r?.cli.linux], ['CLI for Apple silicon', r?.cli.macArm], ['CLI for an Intel Mac', r?.cli.macIntel]]),
+      files: present([['CLI for Windows', r?.cli.windows], ['CLI for Linux', r?.cli.linux], ['CLI for Linux on ARM', r?.cli.linuxArm], ['CLI for Apple silicon', r?.cli.macArm], ['CLI for an Intel Mac', r?.cli.macIntel]]),
     },
   ];
   return list;
 }
 
 export default async function DownloadPage({ classic = false }: { classic?: boolean }) {
-  const r = await latestRelease();
+  const [r, tvOs] = await Promise.all([latestRelease(), tvOsRelease()]);
 
   const oneLine = (
     <div className="flex flex-col gap-2">
@@ -160,7 +160,11 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
         {/* items-start: a tile opened to its files grows alone, rather than stretching the one beside it. */}
         <div className="grid items-start gap-3 sm:grid-cols-2">
           <AppTile id="cli" tag="Terminal" icon={<SquareTerminal className="size-5" />} title="Noctorium CLI" body="The whole player in a terminal, and noctorium web for every browser in the house."
-            files={[['Windows', r?.cli.windows], ['Linux', r?.cli.linux], ['macOS, Apple silicon', r?.cli.macArm], ['macOS, Intel', r?.cli.macIntel]]} />
+            files={[['Windows', r?.cli.windows], ['Linux', r?.cli.linux], ['Linux on ARM', r?.cli.linuxArm], ['macOS, Apple silicon', r?.cli.macArm], ['macOS, Intel', r?.cli.macIntel]]} />
+          {(tvOs.pc ?? tvOs.pi) && (
+            <AppTile id="tv-os" tag="Beta" icon={<Tv className="size-5" />} title="Noctorium TV OS" body="A small system that turns a PC or Raspberry Pi into a Noctorium TV."
+              files={[['For a PC', tvOs.pc], ['For a Raspberry Pi 4 or 5', tvOs.pi]]} more={{ href: '/docs/tv-os', label: 'How to install it' }} />
+          )}
           <AppTile id="front-ends" tag="Desktop" icon={<AppWindow className="size-5" />} title="Front ends" body="Noctorium in an Electron, Tauri, GTK, WinUI or Rust window. Downloaded from inside Noctorium."
             files={[]} instead="Open Noctorium, then Settings › Front end. Each one is downloaded for your system and opens on Noctorium's own player." />
           {r?.lite && (
@@ -191,7 +195,7 @@ function PlatformInstaller({ label, command }: { label: string; command: string 
 }
 
 /** One of the other apps: its name and what it is, opening to its files. */
-function AppTile({ id, tag, icon, title, body, files, instead }: { id: string; tag?: string; icon: React.ReactNode; title: string; body: string; files: Files; instead?: string }) {
+function AppTile({ id, tag, icon, title, body, files, instead, more }: { id: string; tag?: string; icon: React.ReactNode; title: string; body: string; files: Files; instead?: string; more?: { href: string; label: string } }) {
   const list = present(files);
   return (
     <details id={id} className="group scroll-mt-24 rounded-2xl border border-border/75 bg-card/50 backdrop-blur-sm transition hover:border-primary/45 open:border-primary/45">
@@ -213,6 +217,7 @@ function AppTile({ id, tag, icon, title, body, files, instead }: { id: string; t
             <span className="shrink-0 text-xs opacity-60">{file.size}</span>
           </a>
         )) : instead ? <p className="px-4 py-2.5 text-sm text-muted-foreground">{instead}</p> : <a href={RELEASES_PAGE} className="block px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground">On the releases page</a>}
+        {more && <a href={more.href} className="block px-4 py-2.5 text-sm text-accent underline-offset-4 hover:underline">{more.label}</a>}
       </div>
     </details>
   );
