@@ -536,7 +536,7 @@ export const DOCS: DocPage[] = [
   {
     slug: 'front-ends',
     title: 'Front ends and the overlay',
-    summary: 'Use Noctorium through another window (Electron, Tauri, WinUI, GTK or Rust), and the in-game overlay.',
+    summary: 'Use Noctorium through another window (Electron, Tauri, WinUI, GTK, Rust or Slint), and the in-game overlay.',
     group: 'use',
     body: (
       <>
@@ -551,6 +551,10 @@ export const DOCS: DocPage[] = [
           <li><b>WinUI</b>: native Windows 11.</li>
           <li><b>GTK</b>: native Linux (GNOME).</li>
           <li><b>Rust</b>: a light window drawn with egui, on Windows, macOS and Linux.</li>
+          <li>
+            <b>Slint</b>: also Rust, and closest to Noctorium&apos;s own look, on Windows, macOS and Linux. It works without
+            3D graphics too. From Noctorium 0.81 on.
+          </li>
         </ul>
         <p>
           <b>Open with Noctorium</b> on the same page makes a front end open in place of Noctorium&apos;s own window
@@ -672,6 +676,12 @@ noctorium help`}</pre>
             own.
           </li>
         </ul>
+        <h2>The window on Linux looks wrong with my desktop</h2>
+        <p>
+          From 0.81 on, Noctorium draws its own title bar on Linux. To have your desktop&apos;s back, switch off{' '}
+          <Setting>This device › Startup and tray</Setting> › <b>Noctorium&apos;s own title bar</b>. The Glass theme always
+          draws its own.
+        </p>
         <h2>A front end says it is not downloaded</h2>
         <p>
           In Noctorium 0.75 and older, each front end belonged to one version of Noctorium and had to be downloaded again

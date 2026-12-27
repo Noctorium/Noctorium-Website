@@ -165,7 +165,7 @@ export default async function DownloadPage({ classic = false }: { classic?: bool
             <AppTile id="tv-os" tag="Beta" icon={<Tv className="size-5" />} title="Noctorium TV OS" body="A small system that turns a PC or Raspberry Pi into a Noctorium TV."
               files={[['For a PC', tvOs.pc], ['For a Raspberry Pi 4 or 5', tvOs.pi]]} more={{ href: '/docs/tv-os', label: 'How to install it' }} />
           )}
-          <AppTile id="front-ends" tag="Desktop" icon={<AppWindow className="size-5" />} title="Front ends" body="Noctorium in an Electron, Tauri, GTK, WinUI or Rust window. Downloaded from inside Noctorium."
+          <AppTile id="front-ends" tag="Desktop" icon={<AppWindow className="size-5" />} title="Front ends" body="Noctorium in an Electron, Tauri, GTK, WinUI, Rust or Slint window. Downloaded from inside Noctorium."
             files={[]} instead="Open Noctorium, then Settings › Front end. Each one is downloaded for your system and opens on Noctorium's own player." />
           {r?.lite && (
             <AppTile id="lite" tag="Lightweight" icon={<Feather className="size-5" />} title="Noctorium Lite" body="Noctorium for Android in about 130 KB, for any phone from Android 5."
