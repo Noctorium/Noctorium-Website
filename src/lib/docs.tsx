@@ -253,8 +253,8 @@ export const DOCS: DocPage[] = [
           arrow keys, OK and Back, from a keyboard or a USB remote.
         </p>
         <p>
-          <b>This is a beta.</b> It has only run in virtual machines so far, not on a real PC. Installing it erases the whole disk
-          you choose, so keep it away from a PC with files you still need. Trying it from the USB stick changes nothing.
+          <b>This is a beta.</b> We test it in virtual machines. Installing it erases the whole disk you choose, so keep it away from a
+          disk with files you still need. Trying it from the USB stick changes nothing.
         </p>
         <h2>What you need</h2>
         <ul>
@@ -291,9 +291,15 @@ export const DOCS: DocPage[] = [
           </li>
           <li>
             <b>Install</b> shows the disks in the PC, with their size and what is on them. Choose one, read the warning, and
-            hold OK for three seconds. When it is done, take the stick out and restart.
+            hold OK for three seconds. When it is done, take out the stick you started from and restart.
           </li>
         </ul>
+        <h3>Onto a USB stick or an SD card</h3>
+        <p>
+          It can also live on a second USB stick or an SD card of 8 GB or more, and leave the PC&apos;s own disk alone. Put it
+          in while the list of disks is open, and it shows up there. Afterwards it starts on any 64-bit PC you plug it into,
+          and keeps your sign-ins, settings and downloads. The stick you started from is not in the list.
+        </p>
         <h2>On a Raspberry Pi 4 or 5</h2>
         <p>
           <b>We have not been able to try this on a real Raspberry Pi yet.</b> If you do, please tell us how it went.
@@ -322,16 +328,30 @@ export const DOCS: DocPage[] = [
             <b>Updates</b> come by themselves once a day, for Noctorium and for the system. They start when nothing is
             playing.
           </li>
-          <li><b>Your music:</b> sign in to your Noctorium account with your phone, by scanning the code on the screen.</li>
+          <li><b>More for a song:</b> hold OK on it. You can play it next, put it in a playlist, start a radio and more.</li>
+          <li>
+            <b>Your Noctorium account:</b> in <b>Settings</b>, under <b>Account</b>. Scan the code with your phone, or sign in
+            on the TV.
+          </li>
+          <li>
+            <b>YouTube Music, SoundCloud, Spotify and others:</b> in <b>Settings</b>, under <b>Services</b>. The service&apos;s
+            own page opens on the TV. Move with the arrows and press OK on a box to get letters to type with. Spotify also asks
+            for an app of your own, which the screen explains.
+          </li>
+          <li>
+            <b>Your phone as the remote:</b> turn it on under <b>Devices</b>. Then open <b>Connect</b> in Noctorium on your phone
+            and choose the TV. Both need the same Noctorium account and the same network.
+          </li>
+          <li>
+            <b>Firewall:</b> always on. It lets nobody in, except your own devices at home while the phone remote is on. See it
+            in <b>Settings</b>, under <b>System</b>.
+          </li>
         </ul>
         <h2>What it cannot do</h2>
         <ul>
           <li>It has no other apps, such as Netflix, and no web browser.</li>
           <li>It cannot share a disk with Windows. It always takes the whole disk.</li>
-          <li>
-            Nothing on your network can connect to it, which keeps it safe. So it does not show up under Connect on your
-            phone.
-          </li>
+          <li>It cannot sign in to Apple Music or Tidal yet.</li>
         </ul>
         <p>
           If something does not work, please{' '}
