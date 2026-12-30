@@ -593,6 +593,11 @@ export const DOCS: DocPage[] = [
           <Setting>Look › Noctorium Overlay</Setting>.
         </p>
         <p>
+          With more than one screen, choose the overlay's under{' '}
+          <Setting>Look › Noctorium Overlay › Screen</Setting>, on Windows and Linux. Switch the overlay on once to see
+          your screens there.
+        </p>
+        <p>
           The overlay is a window on top, never anything put inside a game, so anti-cheat is not touched. It works over
           games in windowed or borderless mode; exclusive full screen hides it.
         </p>
