@@ -43,8 +43,8 @@ export default function Privacy() {
       <p>
         While <b>Genius</b> is the source shown for lyrics, the song&apos;s title and artist are sent to
         music.noctorium.xyz, which asks Genius where the song&apos;s page is. It goes without your account, and is not
-        kept or logged there. The page itself is Genius&apos;s own, with its cookies and ads, and opens only when you ask
-        for it: <a href="https://genius.com/static/privacy_policy">Genius&apos;s privacy policy</a> applies to it.
+        kept or logged there. The page itself is Genius&apos;s own, with its cookies, and opens only when you ask for it.
+        Noctorium stops other companies&apos; ads and trackers on it from loading. <a href="https://genius.com/static/privacy_policy">Genius&apos;s privacy policy</a> applies to the page.
       </p>
       <p>
         If an app crashes, it writes what went wrong to a file on your device. It is never sent by itself: you can read

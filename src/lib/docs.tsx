@@ -544,7 +544,7 @@ export const DOCS: DocPage[] = [
         <p>
           Genius keeps its lyrics on its own site. Pick <b>Genius</b> above the lyrics and press <b>Show it here</b> to read
           that page inside Noctorium, on Windows, Linux, Mac and Android phones. It goes along to the next song until you
-          close it. When Genius&apos;s search comes up instead, press your song in it.
+          close it, and its ads are left out. When Genius&apos;s search comes up instead, press your song in it.
         </p>
         <h2>Lyrics you cannot read</h2>
         <p>
