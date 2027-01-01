@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <DocLayout title="Privacy policy" current="privacy">
-      <p className="lead">Last updated 25 December 2026.</p>
+      <p className="lead">Last updated 1 January 2027.</p>
       <p>
         This page covers the <b>Noctorium account</b> (account.noctorium.xyz) and the services built on it: listening
         stats, profiles, Connect, and the Discord, Telegram, Last.fm and ListenBrainz links. Noctorium is a free,
@@ -39,6 +39,12 @@ export default function Privacy() {
         If you switch on <b>Latin letters</b> for lyrics, the lines of a song in another script are sent to
         music.noctorium.xyz to be written out, without your account or the song&apos;s name. They are not kept or logged
         there; your device keeps the answer.
+      </p>
+      <p>
+        While <b>Genius</b> is the source shown for lyrics, the song&apos;s title and artist are sent to
+        music.noctorium.xyz, which asks Genius where the song&apos;s page is. It goes without your account, and is not
+        kept or logged there. The page itself is Genius&apos;s own, with its cookies and ads, and opens only when you ask
+        for it: <a href="https://genius.com/static/privacy_policy">Genius&apos;s privacy policy</a> applies to it.
       </p>
       <p>
         If an app crashes, it writes what went wrong to a file on your device. It is never sent by itself: you can read

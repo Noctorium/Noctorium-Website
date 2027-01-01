@@ -540,6 +540,12 @@ export const DOCS: DocPage[] = [
           <li><Setting>Look › Now playing</Setting>: the layout, lyrics and the visualiser.</li>
           <li><Setting>Look › Home and browsing</Setting>: what Home shows, card sizes, density and the sidebar.</li>
         </ul>
+        <h2>Lyrics from Genius</h2>
+        <p>
+          Genius keeps its lyrics on its own site. Pick <b>Genius</b> above the lyrics and press <b>Show it here</b> to read
+          that page inside Noctorium, on Windows, Linux, Mac and Android phones. It goes along to the next song until you
+          close it. When Genius&apos;s search comes up instead, press your song in it.
+        </p>
         <h2>Lyrics you cannot read</h2>
         <p>
           When lyrics are in Japanese, Korean, Chinese, Russian, Greek or another script, press <b>Latin letters</b> above
