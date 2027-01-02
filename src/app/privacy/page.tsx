@@ -110,7 +110,8 @@ export default function Privacy() {
             <td>
               Your own Noctorium playlists, only if you choose <b>Noctorium account</b> under Settings â€º Noctorium
               playlists: their names, the songs in them, when they were last changed and on which device. Also that you
-              deleted one, for up to 90 days
+              deleted one, for up to 90 days. <b>Likes</b> is one of them: the songs you liked in Noctorium, YouTube Music
+              and SoundCloud, when you liked each, and which you unliked
             </td>
             <td>
               To keep them the same on all your devices. Otherwise your own playlists are never sent to the account
@@ -120,9 +121,20 @@ export default function Privacy() {
           <tr>
             <td>Whether people on other Noctorium servers may find you</td>
             <td>
-              Soon other people can run Noctorium servers. Unless you switch this off, people there will be able to find
-              your name, username and picture. No other server can do that yet.
+              Other people can run Noctorium servers too. Unless you switch this off, people there can find your name,
+              username and picture.
             </td>
+          </tr>
+          <tr>
+            <td>
+              People on other servers who follow somebody here or are followed from here: their name, username, picture
+              and server
+            </td>
+            <td>To show them to whoever follows them or is followed by them.</td>
+          </tr>
+          <tr>
+            <td>The list of people on other servers who let themselves be found, sent to us by those servers</td>
+            <td>So that everybody can be found by name, whichever server they are on.</td>
           </tr>
           <tr>
             <td>Your Discord or Telegram account id and name, if you sign in with them</td>
@@ -185,12 +197,27 @@ export default function Privacy() {
         <li>
           <b>Your own playlists</b>, if you keep them on your account, are shown to nobody else.
         </li>
+        <li>
+          <b>People on other Noctorium servers</b> see what people here see: your public profile, or only your name,
+          username and picture if it is private. If you follow somebody there, or they follow you, their server is told
+          your name, username and picture and keeps a copy. Friends there see what you play if you show it to friends. A
+          server run by somebody else has its own rules, and may not delete what it was told when we do; when you delete
+          your account, we tell the servers that know you.
+        </li>
         <li>Your email address, stats and linked services are never shown to anybody else.</li>
         <li>
           <b>Connect</b> gives your devices a key, worked out from your account, to find each other on your own
           network. It is never stored, and the devices talk to each other directly.
         </li>
       </ul>
+
+      <h2>Servers run by other people</h2>
+      <p>
+        Anyone can run a Noctorium server of their own, and the apps can use one instead of ours. This page is about
+        ours, noctorium.xyz. On another server, whoever runs it can see what is kept there, and decides how it is
+        handled. The app says so before you sign in. Such servers send us the name, username and picture of their people
+        who let themselves be found, for the search described above.
+      </p>
 
       <h2>Who else handles it</h2>
       <ul>

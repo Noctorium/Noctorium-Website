@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
       { source: '/install', destination: `${SCRIPTS}/install.sh` },
       { source: '/install.ps1', destination: `${SCRIPTS}/install.ps1` },
       { source: '/install.sh', destination: `${SCRIPTS}/install.sh` },
+      // Names on Noctorium's own server end in @noctorium.xyz, so other servers ask here where that server is.
+      { source: '/.well-known/noctorium', destination: 'https://account.noctorium.xyz/.well-known/noctorium' },
     ];
   },
 };

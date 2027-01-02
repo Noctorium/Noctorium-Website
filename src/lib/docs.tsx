@@ -478,6 +478,20 @@ export const DOCS: DocPage[] = [
           on your device and asks whether to delete the copies on your account.
         </p>
 
+        <h2>Likes</h2>
+        <p>
+          <b>Likes</b> is the first card in Library. It holds everything you liked on YouTube Music and SoundCloud, newest
+          first, and every song you give a heart in Noctorium. The heart works on Bandcamp, Deezer, Apple Music and Tidal
+          songs too; those are liked only in Noctorium.
+        </p>
+        <p>
+          Taking a song out of Likes unlikes it on the service as well, and a song you unlike in the service&apos;s own app
+          goes from Likes. With your playlists on your account, Likes is on all your devices, including those not signed in
+          to YouTube Music or SoundCloud. YouTube Music does not say when you liked a song, so the first time the two
+          lists are mixed one by one. Likes holds up to 10,000 songs, and a song liked on both services shows twice. It is
+          in the Windows, Linux, Mac, Android phone and terminal apps.
+        </p>
+
         <h2>Playlists made together</h2>
         <p>
           In Library, press <b>New playlist</b> (the + on a phone) and choose <b>Together with friends</b>. Or open a
@@ -509,6 +523,55 @@ export const DOCS: DocPage[] = [
         <p>
           <b>Delete my account</b> on the account page removes the account and everything stored with it, for good.
           What is kept and why is in the <Link href="/privacy">privacy policy</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
+    slug: 'servers',
+    title: 'Servers run by other people',
+    summary: 'Use Noctorium on a server somebody else runs, find people on any server, or host your own.',
+    group: 'use',
+    body: (
+      <>
+        <p>
+          Your Noctorium account lives on a server. Ours is noctorium.xyz, and the apps use it unless you choose another.
+          Anyone can run their own, and people on different servers can still find and follow each other. <b>This is a
+          beta.</b>
+        </p>
+        <h2>Use another server</h2>
+        <ol>
+          <li>Sign out, if you are signed in. An account belongs to one server and cannot move.</li>
+          <li>
+            Open <Setting>You › Noctorium account</Setting>, and under <b>Server</b> press <b>Use another server</b>.
+          </li>
+          <li>Type its address, such as music.example.com, and press <b>Look it up</b>.</li>
+          <li>Check its name, press <b>Use this server</b>, and sign in or create an account there. Some servers ask for an invite code.</li>
+        </ol>
+        <p>
+          Whoever runs a server can see what is kept on it: your name, email, playlists, likes and what you play. Choose
+          one you trust. <b>Go back to Noctorium&apos;s own</b> is in the same place.
+        </p>
+        <p>
+          This works on Windows, Linux, Mac, Android phones and in the terminal. Android TV, the iPhone app, Noctorium Lite
+          and the web player use noctorium.xyz only.
+        </p>
+        <h2>Find people on other servers</h2>
+        <p>
+          Search for people as usual: everybody who lets themselves be found shows up, whichever server they are on.
+          Somebody elsewhere is shown with their server, like @bo@music.example.com. Typing that whole name finds them even
+          if their server is not on the list. On other servers, a name here ends in @noctorium.xyz.
+        </p>
+        <p>
+          You can follow them, become friends, see their profile and what they are playing. Listen Together and playlists
+          made together do not work across servers yet. To not be found from other servers, switch off{' '}
+          <b>Let people on other servers find me</b> under your Noctorium account.
+        </p>
+        <h2>Host your own</h2>
+        <p>
+          You need a computer that stays on, with Docker, and a domain if others are to reach it. The steps are in{' '}
+          <a href="https://github.com/Noctorium/noctorium-server">noctorium-server on GitHub</a>. Without a domain it
+          answers only on that computer, which is a good way to try it.
         </p>
       </>
     ),
