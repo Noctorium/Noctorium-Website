@@ -104,7 +104,25 @@ export default function Privacy() {
               Playlists you make together with friends: the name, the songs in it, who added each one, and who is in it or
               invited
             </td>
-            <td>To show everybody in it the same playlist. Your other playlists are never sent to the account server.</td>
+            <td>To show everybody in it the same playlist.</td>
+          </tr>
+          <tr>
+            <td>
+              Your own Noctorium playlists, only if you choose <b>Noctorium account</b> under Settings â€º Noctorium
+              playlists: their names, the songs in them, when they were last changed and on which device. Also that you
+              deleted one, for up to 90 days
+            </td>
+            <td>
+              To keep them the same on all your devices. Otherwise your own playlists are never sent to the account
+              server.
+            </td>
+          </tr>
+          <tr>
+            <td>Whether people on other Noctorium servers may find you</td>
+            <td>
+              Soon other people can run Noctorium servers. Unless you switch this off, people there will be able to find
+              your name, username and picture. No other server can do that yet.
+            </td>
           </tr>
           <tr>
             <td>Your Discord or Telegram account id and name, if you sign in with them</td>
@@ -164,6 +182,9 @@ export default function Privacy() {
           username and picture of everybody in it. Somebody invited sees only its name and who invited them until they
           join.
         </li>
+        <li>
+          <b>Your own playlists</b>, if you keep them on your account, are shown to nobody else.
+        </li>
         <li>Your email address, stats and linked services are never shown to anybody else.</li>
         <li>
           <b>Connect</b> gives your devices a key, worked out from your account, to find each other on your own
@@ -196,9 +217,10 @@ export default function Privacy() {
       <h2>How long it is kept, and deleting it</h2>
       <p>
         Everything is kept while you have the account. <b>Delete my account</b> on the account page deletes the account
-        and everything above at once, for good: your plays, stats, profile, picture, follows, settings and linked services. Unlinking a
+        and everything above at once, for good: your plays, stats, profile, picture, follows, settings, playlists and linked services. Unlinking a
         service deletes what was kept for it, and <b>Delete them from my account</b> under Backup and sync in the app
-        deletes the settings alone. In playlists made together, deleting your account takes out the songs you added and you;
+        deletes the settings alone. <b>Stop syncing</b>, then <b>Stop and delete them</b>, under Noctorium playlists
+        deletes the playlists kept there and leaves them on your device. In playlists made together, deleting your account takes out the songs you added and you;
         one you made goes to whoever has been in it longest, or is deleted if nobody else is. Leaving one keeps what you
         added there for the others. Copies may remain in the database&apos;s backups for a short time until
         they roll over.

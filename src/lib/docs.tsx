@@ -466,6 +466,18 @@ export const DOCS: DocPage[] = [
             scrobble it.
           </li>
         </ul>
+        <h2>Your playlists on every device</h2>
+        <p>
+          Open <b>Settings</b>, then <b>Noctorium playlists</b>, and choose <b>Noctorium account</b>. Do the same on each
+          device you are signed in on. Every Noctorium playlist is then the same on all of them. You can also keep them in
+          your Google Drive or a synced folder instead.
+        </p>
+        <p>
+          It covers Noctorium playlists, not local ones. To change one, open its menu in Library. An account keeps up to
+          300 playlists and 5 MB. Without internet, your changes go out later. <b>Stop syncing</b> leaves the playlists
+          on your device and asks whether to delete the copies on your account.
+        </p>
+
         <h2>Playlists made together</h2>
         <p>
           In Library, press <b>New playlist</b> (the + on a phone) and choose <b>Together with friends</b>. Or open a
