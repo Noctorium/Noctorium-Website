@@ -383,6 +383,24 @@ export const DOCS: DocPage[] = [
           Search looks across the services at once, and the filters above the results narrow it to one. You can also
           paste a link from any of them, or from TikTok, with <b>Paste link</b> in the sidebar.
         </p>
+        <h2>Following artists</h2>
+        <p>
+          Press <b>Follow</b> on an artist&apos;s page, or by the player for a YouTube Music or SoundCloud song. Signed in to
+          YouTube Music or SoundCloud, that follows them on your account there. On every other service, and signed out, it
+          is a follow in Noctorium only; the button says which.
+        </p>
+        <p>
+          Songs and albums that come out after that appear on Home, under <b>New songs</b> and{' '}
+          <b>New albums and singles</b>. Noctorium looks once a day while it is open. To get a notification too, switch on{' '}
+          <b>Say when an artist you follow has something new</b>: under <Setting>This device › Startup and tray</Setting> on a
+          computer, and <Setting>Listening › Autoplay and the queue</Setting> on a phone.
+        </p>
+        <h2>On this day</h2>
+        <p>
+          Home also shows what you played on this date a month ago and a year ago, from the history on that device. Hide
+          any part of Home under <Setting>Look › Home and browsing</Setting> on a computer, or{' '}
+          <Setting>Look › Home</Setting> on a phone.
+        </p>
         <h2>Opening links on Android</h2>
         <p>
           On an Android phone, a song, album or playlist link from YouTube, YouTube Music, SoundCloud, Spotify,

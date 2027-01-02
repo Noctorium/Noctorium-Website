@@ -95,7 +95,7 @@ export default function Privacy() {
           <tr>
             <td>
               Your app settings, if you switch on &ldquo;Keep my settings the same everywhere&rdquo;: themes, looks,
-              shortcuts, lyrics, sound and playback
+              shortcuts, lyrics, sound and playback, and the artists you follow in Noctorium
             </td>
             <td>To give your other devices the same ones. Never sign-ins, folders or device names.</td>
           </tr>
