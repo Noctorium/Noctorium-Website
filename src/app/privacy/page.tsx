@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <DocLayout title="Privacy policy" current="privacy">
-      <p className="lead">Last updated 1 January 2027.</p>
+      <p className="lead">Last updated 2 January 2027.</p>
       <p>
         This page covers the <b>Noctorium account</b> (account.noctorium.xyz) and the services built on it: listening
         stats, profiles, Connect, and the Discord, Telegram, Last.fm and ListenBrainz links. Noctorium is a free,
@@ -100,6 +100,13 @@ export default function Privacy() {
             <td>To give your other devices the same ones. Never sign-ins, folders or device names.</td>
           </tr>
           <tr>
+            <td>
+              Playlists you make together with friends: the name, the songs in it, who added each one, and who is in it or
+              invited
+            </td>
+            <td>To show everybody in it the same playlist. Your other playlists are never sent to the account server.</td>
+          </tr>
+          <tr>
             <td>Your Discord or Telegram account id and name, if you sign in with them</td>
             <td>To sign you in with them.</td>
           </tr>
@@ -152,6 +159,11 @@ export default function Privacy() {
           <b>Show friends what I&apos;m playing</b>. Nobody else is ever given the room&apos;s code. Switching it off
           removes it at once.
         </li>
+        <li>
+          <b>A playlist made together</b> is seen only by the people in it: its songs, who added each one, and the name,
+          username and picture of everybody in it. Somebody invited sees only its name and who invited them until they
+          join.
+        </li>
         <li>Your email address, stats and linked services are never shown to anybody else.</li>
         <li>
           <b>Connect</b> gives your devices a key, worked out from your account, to find each other on your own
@@ -186,7 +198,9 @@ export default function Privacy() {
         Everything is kept while you have the account. <b>Delete my account</b> on the account page deletes the account
         and everything above at once, for good: your plays, stats, profile, picture, follows, settings and linked services. Unlinking a
         service deletes what was kept for it, and <b>Delete them from my account</b> under Backup and sync in the app
-        deletes the settings alone. Copies may remain in the database&apos;s backups for a short time until
+        deletes the settings alone. In playlists made together, deleting your account takes out the songs you added and you;
+        one you made goes to whoever has been in it longest, or is deleted if nobody else is. Leaving one keeps what you
+        added there for the others. Copies may remain in the database&apos;s backups for a short time until
         they roll over.
       </p>
 

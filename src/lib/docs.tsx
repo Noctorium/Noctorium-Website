@@ -452,6 +452,9 @@ export const DOCS: DocPage[] = [
             <Setting>You › Your Noctorium profile</Setting>; it is off until you do.
           </li>
           <li>
+            <b>Playlists made together</b> with your friends; see below.
+          </li>
+          <li>
             <b>The same settings everywhere:</b> switch it on under <Setting>You › Backup and sync</Setting> on each
             device. Themes, player bars, shortcuts, lyrics, sound and playback follow you; sign-ins and folders never do.
           </li>
@@ -463,6 +466,23 @@ export const DOCS: DocPage[] = [
             scrobble it.
           </li>
         </ul>
+        <h2>Playlists made together</h2>
+        <p>
+          In Library, press <b>New playlist</b> (the + on a phone) and choose <b>Together with friends</b>. Or open a
+          playlist you already have and choose <b>Make it together with friends</b>, which makes a shared copy and leaves
+          yours as it is.
+        </p>
+        <p>
+          Then press <b>Invite friends</b>. The invite waits at the top of their Library, where they join or decline it.
+          Everybody in it can add, remove and move songs, and each song says who added it. Changes show for the others
+          within about ten seconds while the playlist is open. Whoever made it can rename it, take people out or delete
+          it; anybody else can leave.
+        </p>
+        <p>
+          A playlist holds up to 500 songs and 20 people. Songs that are only on your device can&apos;t go in, and
+          without internet you can play the last copy but not change it. This works on Windows, Linux, Mac and Android
+          phones.
+        </p>
         <h2>Backup without an account</h2>
         <p>
           <Setting>You › Backup and sync</Setting> also saves your settings to a file and restores them from one. It says
